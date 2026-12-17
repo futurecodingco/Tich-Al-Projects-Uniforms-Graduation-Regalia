@@ -46,6 +46,8 @@ export function Footer({ onNavigate, onOpenSizeGuide }: FooterProps) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-xs text-zinc-400">
               {[
+                { cat: 'summer' as const, label: 'Summer Wear Uniforms' },
+                { cat: 'preschool' as const, label: 'Pre-School Furniture & Kits' },
                 { cat: 'graduation' as const, label: 'Graduation Regalia' },
                 { cat: 'school' as const, label: 'School Blazers & Knitwear' },
                 { cat: 'ecd' as const, label: 'ECD & Pre-School Sets' },

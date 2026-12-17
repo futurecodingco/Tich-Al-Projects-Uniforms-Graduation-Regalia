@@ -235,6 +235,8 @@ export function BulkOrdersPage({ onNavigate }: BulkOrdersPageProps) {
                       className="mt-1.5 w-full border border-zinc-300 bg-white px-3 py-2.5 text-sm focus:border-[#0A0A0A] focus:outline-none"
                     >
                       <option>School &amp; ECD Uniforms</option>
+                      <option>Summer Wear Uniform Sets</option>
+                      <option>Pre-School Mattresses, Tables &amp; Chairs</option>
                       <option>Graduation Regalia</option>
                       <option>Corporate &amp; Medical Scrubs</option>
                       <option>Hi-Vis &amp; Workwear</option>

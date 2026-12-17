@@ -19,6 +19,20 @@ const CATEGORY_SHOWCASE: {
   subtitle: string;
 }[] = [
   {
+    id: 'summer',
+    title: 'Summer Wear Uniforms',
+    startingPrice: 240,
+    image: '/assets/catalog/summer-navy-orange-skort.jpg',
+    subtitle: 'Polo, Skort, Shorts & Sun-Hat Sets',
+  },
+  {
+    id: 'preschool',
+    title: 'Pre-School Catalog',
+    startingPrice: 185,
+    image: '/assets/catalog/preschool-activity-table.jpg',
+    subtitle: 'Mattresses, Tables, Chairs & Cots',
+  },
+  {
     id: 'graduation',
     title: 'Graduation Regalia',
     startingPrice: 180,
@@ -34,7 +48,7 @@ const CATEGORY_SHOWCASE: {
   },
   {
     id: 'ecd',
-    title: 'ECD & Pre-School Sets',
+    title: 'ECD & Crèche Sets',
     startingPrice: 150,
     image: '/assets/catalog/ecd-polo-kids.jpg',
     subtitle: '2-Pc & 3-Pc Embroidered Sets',
@@ -170,7 +184,7 @@ export function HomePage({
           </button>
         </div>
 
-        <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-5">
+        <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-5">
           {CATEGORY_SHOWCASE.map((cat) => (
             <button
               key={cat.id}
@@ -239,13 +253,13 @@ export function HomePage({
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E5C158]">
-                Interactive Digital Edition · 16 Editorial Pages
+                Interactive Digital Edition · 20 Editorial Pages
               </p>
               <h2 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-white sm:text-4xl text-balance">
                 Flip Through Our 2026 Lookbook Magazine
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-                Browse colour stories, mix-and-match school wardrobes, corporate fit guides, and SA sizing charts with realistic 3D page turns—then tap any garment to view specs or add directly to your bag.
+                Browse Summer Wear sets, our Pre-School Classroom Furniture catalog (mattresses, tables, chairs &amp; cots), school wardrobes, and corporate fit guides with realistic 3D page turns.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <button
@@ -288,16 +302,16 @@ export function HomePage({
                         <span className="font-mono">P.04</span>
                       </li>
                       <li className="flex justify-between border-b border-zinc-200 pb-1">
-                        <span>03 School Blazers &amp; Knit</span>
-                        <span className="font-mono">P.06</span>
-                      </li>
-                      <li className="flex justify-between border-b border-zinc-200 pb-1">
-                        <span>04 ECD Brights</span>
+                        <span>04 Summer Wear Sets</span>
                         <span className="font-mono">P.08</span>
                       </li>
-                      <li className="flex justify-between">
-                        <span>05 Corporate &amp; Scrubs</span>
+                      <li className="flex justify-between border-b border-zinc-200 pb-1">
+                        <span>05 Pre-School Catalog</span>
                         <span className="font-mono">P.10</span>
+                      </li>
+                      <li className="flex justify-between">
+                        <span>06 Corporate &amp; Scrubs</span>
+                        <span className="font-mono">P.13</span>
                       </li>
                     </ul>
                   </div>

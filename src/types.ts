@@ -1,5 +1,7 @@
 export type CategoryId =
   | 'all'
+  | 'summer'
+  | 'preschool'
   | 'graduation'
   | 'school'
   | 'ecd'

@@ -286,12 +286,12 @@ export function FlipbookMagazine({
 
   const desktopSpreadLabel =
     flippedCount === 0
-      ? 'Front Cover · P. 01 / 16'
+      ? `Front Cover · P. 01 / ${TOTAL_PAGES}`
       : flippedCount === TOTAL_SHEETS
-      ? 'Back Cover · P. 16 / 16'
+      ? `Back Cover · P. ${TOTAL_PAGES} / ${TOTAL_PAGES}`
       : `Pages ${String(flippedCount * 2).padStart(2, '0')}–${String(
           flippedCount * 2 + 1
-        ).padStart(2, '0')} / 16`;
+        ).padStart(2, '0')} / ${TOTAL_PAGES}`;
 
   const activeRightPageNumber = flippedCount === 0 ? 1 : flippedCount * 2 + 1;
   const activeLeftPageNumber = flippedCount === 0 ? 0 : flippedCount * 2;
@@ -446,7 +446,7 @@ export function FlipbookMagazine({
 
               <button
                 type="button"
-                onClick={() => handleJumpToPage(16)}
+                onClick={() => handleJumpToPage(TOTAL_PAGES)}
                 className="flex w-full items-center justify-between py-3 px-2 text-left hover:bg-white/5 cursor-pointer"
               >
                 <div>
@@ -455,7 +455,7 @@ export function FlipbookMagazine({
                   </p>
                   <p className="text-[11px] text-zinc-400">President St, JHB CBD</p>
                 </div>
-                <span className="font-mono text-xs text-zinc-400">P.16</span>
+                <span className="font-mono text-xs text-zinc-400">P.{TOTAL_PAGES}</span>
               </button>
             </div>
 
@@ -815,22 +815,20 @@ export function FlipbookMagazine({
 
           {/* Interactive Spread Thumbnail Dots */}
           <div className="flex items-center justify-center gap-1.5 overflow-x-auto py-0.5">
-            {[
-              { sheet: 0, label: 'Cover' },
-              { sheet: 1, label: '2–3' },
-              { sheet: 2, label: '4–5' },
-              { sheet: 3, label: '6–7' },
-              { sheet: 4, label: '8–9' },
-              { sheet: 5, label: '10–11' },
-              { sheet: 6, label: '12–13' },
-              { sheet: 7, label: '14–15' },
-              { sheet: 8, label: 'Back' },
-            ].map((item) => {
+            {Array.from({ length: TOTAL_SHEETS + 1 }, (_, sheet) => ({
+              sheet,
+              label:
+                sheet === 0
+                  ? 'Cover'
+                  : sheet === TOTAL_SHEETS
+                  ? 'Back'
+                  : `${sheet * 2}–${sheet * 2 + 1}`,
+            })).map((item) => {
               const isActiveDesktop = flippedCount === item.sheet;
               const mobileActivePage = mobilePageIdx + 1;
               const isActiveMobile =
                 (item.sheet === 0 && mobileActivePage === 1) ||
-                (item.sheet === 8 && mobileActivePage === 16) ||
+                (item.sheet === TOTAL_SHEETS && mobileActivePage === TOTAL_PAGES) ||
                 mobileActivePage === item.sheet * 2 ||
                 mobileActivePage === item.sheet * 2 + 1;
 
@@ -841,7 +839,11 @@ export function FlipbookMagazine({
                   onClick={() => {
                     jumpToTargetSheets(item.sheet);
                     setMobilePageIdx(
-                      item.sheet === 0 ? 0 : item.sheet === 8 ? 15 : item.sheet * 2 - 1
+                      item.sheet === 0
+                        ? 0
+                        : item.sheet === TOTAL_SHEETS
+                        ? TOTAL_PAGES - 1
+                        : item.sheet * 2 - 1
                     );
                   }}
                   className={`px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
