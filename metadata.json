@@ -1,0 +1,6 @@
+{
+  "name": "Tich & Al Projects — Uniforms & Graduation Regalia",
+  "description": "Official online storefront for Tich & Al Projects (Pty) Ltd. Shop school & ECD uniforms, graduation regalia, corporate & medical scrubs, church vestments, and hi-vis workwear in South Africa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

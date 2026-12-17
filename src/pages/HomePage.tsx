@@ -1,0 +1,282 @@
+import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { PageRoute } from '../components/Navbar';
+import { ProductCard } from '../components/ProductCard';
+import { PRODUCTS } from '../data/products';
+import { CategoryId, Product } from '../types';
+import { buildWhatsAppUrl, COMPANY_REG, formatZAR, WHATSAPP_NUMBER_DISPLAY } from '../utils/format';
+
+interface HomePageProps {
+  onNavigate: (next: PageRoute) => void;
+  onQuickAdd: (product: Product, size: string, color: string) => void;
+}
+
+const CATEGORY_SHOWCASE: {
+  id: Exclude<CategoryId, 'all'>;
+  title: string;
+  startingPrice: number;
+  image: string;
+  subtitle: string;
+}[] = [
+  {
+    id: 'graduation',
+    title: 'Graduation Regalia',
+    startingPrice: 300,
+    image: '/assets/catalog/grad-gown-crimson.jpg',
+    subtitle: 'Degree, Diploma, ECD & Hire Sets',
+  },
+  {
+    id: 'school',
+    title: 'School Blazers & Knitwear',
+    startingPrice: 260,
+    image: '/assets/catalog/school-prep-blazer-set.jpg',
+    subtitle: 'Blazers, Pinafores, Jerseys & Tracksuits',
+  },
+  {
+    id: 'ecd',
+    title: 'ECD & Pre-School Sets',
+    startingPrice: 250,
+    image: '/assets/catalog/ecd-summer-set-sky.jpg',
+    subtitle: '2-Pc & 3-Pc Embroidered Sets',
+  },
+  {
+    id: 'corporate',
+    title: 'Corporate & Scrubs',
+    startingPrice: 380,
+    image: '/assets/catalog/scrub-sky-blue-set.jpg',
+    subtitle: 'Medical Scrubs, Tunics & Hoodies',
+  },
+  {
+    id: 'workwear',
+    title: 'Hi-Vis & Workwear',
+    startingPrice: 265,
+    image: '/assets/catalog/workwear-hivis-jackets.jpg',
+    subtitle: 'Reflective Jackets & Conti Suits',
+  },
+  {
+    id: 'church',
+    title: 'Church & Faith Uniforms',
+    startingPrice: 490,
+    image: '/assets/catalog/church-cassock-magenta.jpg',
+    subtitle: 'Clergy Cassocks & Guild Dresses',
+  },
+];
+
+export function HomePage({ onNavigate, onQuickAdd }: HomePageProps) {
+  const featuredProducts = [...PRODUCTS]
+    .sort((a, b) => a.featuredOrder - b.featuredOrder)
+    .slice(0, 8);
+
+  return (
+    <div>
+      {/* Section 1: Fashion-Retail Full-Bleed Editorial Hero */}
+      <section className="relative w-full overflow-hidden bg-[#0A0A0A]">
+        <div className="grid min-h-[500px] lg:min-h-[580px] lg:grid-cols-12">
+          <div className="relative col-span-12 h-[300px] sm:h-[380px] lg:col-span-5 lg:h-full overflow-hidden">
+            <img
+              src="/assets/catalog/school-prep-blazer-set.jpg"
+              alt="Tailored navy and crimson school blazer ensemble by Tich & Al Projects"
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20 lg:bg-gradient-to-r lg:from-black/55 lg:to-black/75" />
+          </div>
+
+          <div className="relative hidden lg:block lg:col-span-4 h-full overflow-hidden border-x border-white/10">
+            <img
+              src="/assets/catalog/grad-gown-crimson.jpg"
+              alt="Tich & Al graduation gown, crimson honour sash and mortarboard cap"
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-black/50" />
+          </div>
+
+          <div className="relative hidden lg:block lg:col-span-3 h-full overflow-hidden">
+            <img
+              src="/assets/catalog/workshop-tailor.jpg"
+              alt="Johannesburg CBD master tailor stitching institutional uniforms"
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-black/55" />
+          </div>
+        </div>
+
+        <div className="absolute inset-0 flex items-center justify-center px-4 sm:px-8">
+          <div className="max-w-3xl text-center">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E5C158]">
+              Johannesburg CBD · Nationwide South Africa Delivery
+            </p>
+            <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl text-balance leading-[1.04]">
+              Crafting Excellence. Dressing Success.
+            </h1>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-200 sm:text-base">
+              Direct-from-manufacturer school uniforms, ECD sets, graduation regalia, corporate &amp; medical scrubs, church vestments, and hi-vis workwear.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate({ page: 'shop', category: 'all' })}
+                className="inline-flex items-center gap-2 bg-white px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-[#0A0A0A] transition-colors hover:bg-[#E5C158] cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <span>Shop New Collection</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate({ page: 'bulk' })}
+                className="inline-flex items-center gap-2 border border-white/60 bg-black/45 px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white/15 cursor-pointer whitespace-nowrap shrink-0"
+              >
+                Bulk Institutional Orders
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 2: Shop By Category Showcase */}
+      <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+        <div className="flex flex-col gap-2 border-b border-zinc-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+              Browse Departments
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-extrabold uppercase tracking-tight text-[#0A0A0A] sm:text-3xl">
+              Shop By Category
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate({ page: 'shop', category: 'all' })}
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] hover:text-[#0F2547] cursor-pointer whitespace-nowrap"
+          >
+            <span>View Full Catalog</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-5">
+          {CATEGORY_SHOWCASE.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => onNavigate({ page: 'shop', category: cat.id })}
+              className="group flex flex-col text-left cursor-pointer"
+            >
+              <div className="aspect-[3/4] w-full overflow-hidden bg-[#F5F5F7]">
+                <img
+                  src={cat.image}
+                  alt={cat.title}
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
+                />
+              </div>
+              <p className="mt-2.5 font-display text-sm font-bold text-[#0A0A0A] group-hover:text-[#0F2547]">
+                {cat.title}
+              </p>
+              <p className="mt-0.5 text-[11px] text-zinc-500 line-clamp-1">{cat.subtitle}</p>
+              <p className="mt-1 text-xs font-semibold text-[#0A0A0A] tabular-nums">
+                From {formatZAR(cat.startingPrice)}
+              </p>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Section 3: Trending New Collection (Top 8 Styles) */}
+      <section className="mx-auto max-w-[1440px] border-t border-zinc-200 px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+        <div className="flex flex-col gap-3 pb-7 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+              2026 Featured Styles
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-extrabold uppercase tracking-tight text-[#0A0A0A] sm:text-3xl">
+              New In &amp; Best Sellers
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate({ page: 'shop', category: 'all' })}
+            className="inline-flex items-center gap-2 bg-[#0A0A0A] px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-[#0F2547] cursor-pointer whitespace-nowrap self-start sm:self-auto"
+          >
+            <span>Shop All {PRODUCTS.length} Items</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-12">
+          {featuredProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              onSelect={(p) => onNavigate({ page: 'product', productId: p.id })}
+              onQuickAdd={onQuickAdd}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Section 4: Johannesburg Workshop & Direct WhatsApp Banner */}
+      <section className="border-t border-zinc-200 bg-[#F7F7F8] py-14 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="grid grid-cols-2 gap-4 lg:col-span-6">
+              <div className="aspect-[3/4] overflow-hidden bg-zinc-200">
+                <img
+                  src="/assets/catalog/workshop-studio.jpg"
+                  alt="Tich & Al Projects Johannesburg CBD sewing studio"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] overflow-hidden bg-zinc-200">
+                <img
+                  src="/assets/catalog/workshop-tailor.jpg"
+                  alt="Master tailor assembling uniforms in Johannesburg CBD"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-center lg:col-span-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F2547]">
+                Reg. {COMPANY_REG} · President Street, Johannesburg CBD
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#0A0A0A] sm:text-4xl text-balance">
+                Custom Institutional Tailoring &amp; Direct WhatsApp Support
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
+                Need school badge embroidery, bulk ECD sets, graduation regalia hire, or custom corporate sizing? Speak directly with Mr Tich Muchina and Ms Allison Wicks&apos; production team.
+              </p>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href={buildWhatsAppUrl(
+                    'Hello Tich & Al Projects! I would like to discuss uniform or graduation regalia requirements.'
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-[#075E54] px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-[#064e46]"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#25D366]" />
+                  <span>Speak on WhatsApp ({WHATSAPP_NUMBER_DISPLAY})</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate({ page: 'about' })}
+                  className="inline-flex items-center gap-2 border border-zinc-300 bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] cursor-pointer"
+                >
+                  <span>Our Company Profile</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
