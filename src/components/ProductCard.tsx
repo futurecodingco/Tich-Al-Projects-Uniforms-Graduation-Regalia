@@ -1,15 +1,23 @@
-import { Check, Eye, Plus } from 'lucide-react';
+import { Check, Eye, Heart, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { Product } from '../types';
 import { formatZAR } from '../utils/format';
 
 interface ProductCardProps {
   product: Product;
+  isSaved?: boolean;
+  onToggleSave?: (productId: string) => void;
   onSelect: (product: Product) => void;
   onQuickAdd: (product: Product, size: string, color: string) => void;
 }
 
-export function ProductCard({ product, onSelect, onQuickAdd }: ProductCardProps) {
+export function ProductCard({
+  product,
+  isSaved = false,
+  onToggleSave,
+  onSelect,
+  onQuickAdd,
+}: ProductCardProps) {
   const [imgError, setImgError] = useState(false);
   const [addedSize, setAddedSize] = useState<string | null>(null);
   const [selectedColorIdx, setSelectedColorIdx] = useState(0);
@@ -27,7 +35,6 @@ export function ProductCard({ product, onSelect, onQuickAdd }: ProductCardProps)
 
   return (
     <article className="group flex flex-col bg-white">
-      {/* Portrait Studio Image Frame (3:4 Fashion-Retail Ratio) */}
       <div
         onClick={() => onSelect(product)}
         role="button"
@@ -67,20 +74,39 @@ export function ProductCard({ product, onSelect, onQuickAdd }: ProductCardProps)
           </div>
         )}
 
-        {/* Quiet Corner Quick-View Button */}
+        {/* Top-Left Wishlist Heart */}
+        {onToggleSave && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleSave(product.id);
+            }}
+            aria-label={isSaved ? `Remove ${product.name} from saved` : `Save ${product.name}`}
+            className={`absolute left-2.5 top-2.5 flex h-8 w-8 items-center justify-center backdrop-blur-sm transition-colors cursor-pointer ${
+              isSaved
+                ? 'bg-[#0A0A0A] text-white'
+                : 'bg-white/90 text-[#0A0A0A] opacity-0 group-hover:opacity-100 hover:bg-[#0A0A0A] hover:text-white'
+            }`}
+          >
+            <Heart className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
+          </button>
+        )}
+
+        {/* Top-Right Quick-View */}
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
             onSelect(product);
           }}
-          aria-label={`Quick view ${product.name}`}
+          aria-label={`View ${product.name}`}
           className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center bg-white/90 text-[#0A0A0A] opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 hover:bg-[#0A0A0A] hover:text-white cursor-pointer"
         >
           <Eye className="h-4 w-4" />
         </button>
 
-        {/* Fashion Nova-Style Hover Quick-Add Size Bar */}
+        {/* Hover Quick-Add Size Bar */}
         <div
           onClick={(e) => e.stopPropagation()}
           className="absolute inset-x-2 bottom-2 translate-y-2 bg-white/95 p-2 opacity-0 backdrop-blur-sm transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 hidden sm:block"
@@ -108,7 +134,7 @@ export function ProductCard({ product, onSelect, onQuickAdd }: ProductCardProps)
         </div>
       </div>
 
-      {/* Clean Card Metadata (Zero Pill Discipline) */}
+      {/* Metadata */}
       <div className="flex flex-1 flex-col pt-3">
         <div className="flex items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
           <span className="truncate">{product.categoryLabel}</span>
@@ -145,7 +171,7 @@ export function ProductCard({ product, onSelect, onQuickAdd }: ProductCardProps)
           <span className="ml-1 truncate text-[11px] text-zinc-500">{activeColor}</span>
         </div>
 
-        {/* Price Row & Mobile Quick Add */}
+        {/* Price Row */}
         <div className="mt-auto flex items-end justify-between gap-2 pt-2.5">
           <div>
             <p className="text-[15px] font-bold text-[#0A0A0A] tabular-nums">

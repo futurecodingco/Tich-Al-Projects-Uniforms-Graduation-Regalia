@@ -18,8 +18,8 @@ export interface Product {
   name: string;
   category: Exclude<CategoryId, 'all'>;
   categoryLabel: string;
+  styleTag: string;
   price: number;
-  compareAtPrice?: number;
   bulkPrice: number;
   bulkMinQty: number;
   tag?: string;
@@ -69,3 +69,14 @@ export interface ConfirmedOrder {
   total: number;
   customer: CheckoutFormData;
 }
+
+export type PageRoute =
+  | { page: 'home' }
+  | { page: 'shop'; category: CategoryId; style?: string }
+  | { page: 'product'; productId: string }
+  | { page: 'bulk' }
+  | { page: 'about' }
+  | { page: 'contact' }
+  | { page: 'orders' }
+  | { page: 'checkout' }
+  | { page: 'magazine' };

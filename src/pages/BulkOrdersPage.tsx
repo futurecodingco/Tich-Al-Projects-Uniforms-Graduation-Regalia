@@ -1,7 +1,7 @@
 import { CheckCircle2, ChevronRight, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
-import { PageRoute } from '../components/Navbar';
 import { PRODUCTS } from '../data/products';
+import { PageRoute } from '../types';
 import { buildWhatsAppUrl, COMPANY_EMAIL, formatZAR, WHATSAPP_NUMBER_DISPLAY } from '../utils/format';
 
 interface BulkOrdersPageProps {

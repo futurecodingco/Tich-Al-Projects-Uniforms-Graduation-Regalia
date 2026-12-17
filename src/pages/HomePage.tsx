@@ -1,11 +1,12 @@
-import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react';
-import { PageRoute } from '../components/Navbar';
+import { ArrowRight, ArrowUpRight, BookOpen, MessageCircle } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { PRODUCTS } from '../data/products';
-import { CategoryId, Product } from '../types';
+import { CategoryId, PageRoute, Product } from '../types';
 import { buildWhatsAppUrl, COMPANY_REG, formatZAR, WHATSAPP_NUMBER_DISPLAY } from '../utils/format';
 
 interface HomePageProps {
+  wishlistIds: string[];
+  onToggleSave: (productId: string) => void;
   onNavigate: (next: PageRoute) => void;
   onQuickAdd: (product: Product, size: string, color: string) => void;
 }
@@ -20,57 +21,62 @@ const CATEGORY_SHOWCASE: {
   {
     id: 'graduation',
     title: 'Graduation Regalia',
-    startingPrice: 300,
-    image: '/assets/catalog/grad-gown-crimson.jpg',
+    startingPrice: 180,
+    image: '/assets/catalog/grad-gown-classic-black.jpg',
     subtitle: 'Degree, Diploma, ECD & Hire Sets',
   },
   {
     id: 'school',
     title: 'School Blazers & Knitwear',
-    startingPrice: 260,
-    image: '/assets/catalog/school-prep-blazer-set.jpg',
+    startingPrice: 195,
+    image: '/assets/catalog/school-braided-blazer.jpg',
     subtitle: 'Blazers, Pinafores, Jerseys & Tracksuits',
   },
   {
     id: 'ecd',
     title: 'ECD & Pre-School Sets',
-    startingPrice: 250,
-    image: '/assets/catalog/ecd-summer-set-sky.jpg',
+    startingPrice: 150,
+    image: '/assets/catalog/ecd-polo-kids.jpg',
     subtitle: '2-Pc & 3-Pc Embroidered Sets',
   },
   {
     id: 'corporate',
     title: 'Corporate & Scrubs',
-    startingPrice: 380,
-    image: '/assets/catalog/scrub-sky-blue-set.jpg',
+    startingPrice: 360,
+    image: '/assets/catalog/corp-mandarin-black.jpg',
     subtitle: 'Medical Scrubs, Tunics & Hoodies',
   },
   {
     id: 'workwear',
     title: 'Hi-Vis & Workwear',
-    startingPrice: 265,
-    image: '/assets/catalog/workwear-hivis-jackets.jpg',
+    startingPrice: 240,
+    image: '/assets/catalog/workwear-orange-parka.jpg',
     subtitle: 'Reflective Jackets & Conti Suits',
   },
   {
     id: 'church',
     title: 'Church & Faith Uniforms',
     startingPrice: 490,
-    image: '/assets/catalog/church-cassock-magenta.jpg',
+    image: '/assets/catalog/church-guild-dresses.jpg',
     subtitle: 'Clergy Cassocks & Guild Dresses',
   },
 ];
 
-export function HomePage({ onNavigate, onQuickAdd }: HomePageProps) {
+export function HomePage({
+  wishlistIds,
+  onToggleSave,
+  onNavigate,
+  onQuickAdd,
+}: HomePageProps) {
   const featuredProducts = [...PRODUCTS]
     .sort((a, b) => a.featuredOrder - b.featuredOrder)
     .slice(0, 8);
 
   return (
     <div>
-      {/* Section 1: Fashion-Retail Full-Bleed Editorial Hero */}
+      {/* Section 1: Editorial Multi-Panel Hero */}
       <section className="relative w-full overflow-hidden bg-[#0A0A0A]">
-        <div className="grid min-h-[500px] lg:min-h-[580px] lg:grid-cols-12">
+        <div className="grid min-h-[500px] lg:min-h-[560px] lg:grid-cols-12">
           <div className="relative col-span-12 h-[300px] sm:h-[380px] lg:col-span-5 lg:h-full overflow-hidden">
             <img
               src="/assets/catalog/school-prep-blazer-set.jpg"
@@ -93,10 +99,10 @@ export function HomePage({ onNavigate, onQuickAdd }: HomePageProps) {
 
           <div className="relative hidden lg:block lg:col-span-3 h-full overflow-hidden">
             <img
-              src="/assets/catalog/workshop-tailor.jpg"
-              alt="Johannesburg CBD master tailor stitching institutional uniforms"
+              src="/assets/catalog/church-cassock-magenta.jpg"
+              alt="Tailored liturgical clergy cassock by Tich & Al Projects"
               referrerPolicy="no-referrer"
-              className="h-full w-full object-cover object-center"
+              className="h-full w-full object-cover object-top"
             />
             <div className="absolute inset-0 bg-black/55" />
           </div>
@@ -125,6 +131,14 @@ export function HomePage({ onNavigate, onQuickAdd }: HomePageProps) {
               </button>
               <button
                 type="button"
+                onClick={() => onNavigate({ page: 'magazine' })}
+                className="inline-flex items-center gap-2 bg-[#E5C158] px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-[#0A0A0A] transition-colors hover:bg-white cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <BookOpen className="h-4 w-4" />
+                <span>Flip 2026 Magazine</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => onNavigate({ page: 'bulk' })}
                 className="inline-flex items-center gap-2 border border-white/60 bg-black/45 px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white/15 cursor-pointer whitespace-nowrap shrink-0"
               >
@@ -135,7 +149,7 @@ export function HomePage({ onNavigate, onQuickAdd }: HomePageProps) {
         </div>
       </section>
 
-      {/* Section 2: Shop By Category Showcase */}
+      {/* Section 2: Shop By Category Showcase (Distinct Imagery) */}
       <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
         <div className="flex flex-col gap-2 border-b border-zinc-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -151,7 +165,7 @@ export function HomePage({ onNavigate, onQuickAdd }: HomePageProps) {
             onClick={() => onNavigate({ page: 'shop', category: 'all' })}
             className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] hover:text-[#0F2547] cursor-pointer whitespace-nowrap"
           >
-            <span>View Full Catalog</span>
+            <span>View Full Catalog ({PRODUCTS.length} Items)</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -184,7 +198,7 @@ export function HomePage({ onNavigate, onQuickAdd }: HomePageProps) {
         </div>
       </section>
 
-      {/* Section 3: Trending New Collection (Top 8 Styles) */}
+      {/* Section 3: New In & Best Sellers */}
       <section className="mx-auto max-w-[1440px] border-t border-zinc-200 px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
         <div className="flex flex-col gap-3 pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -210,6 +224,8 @@ export function HomePage({ onNavigate, onQuickAdd }: HomePageProps) {
             <ProductCard
               key={product.id}
               product={product}
+              isSaved={wishlistIds.includes(product.id)}
+              onToggleSave={onToggleSave}
               onSelect={(p) => onNavigate({ page: 'product', productId: p.id })}
               onQuickAdd={onQuickAdd}
             />
@@ -217,7 +233,101 @@ export function HomePage({ onNavigate, onQuickAdd }: HomePageProps) {
         </div>
       </section>
 
-      {/* Section 4: Johannesburg Workshop & Direct WhatsApp Banner */}
+      {/* Section 3.5: Interactive 2026 Lookbook Magazine Feature */}
+      <section className="border-t border-zinc-200 bg-[#09111F] text-white py-14 lg:py-16">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E5C158]">
+                Interactive Digital Edition · 16 Editorial Pages
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-white sm:text-4xl text-balance">
+                Flip Through Our 2026 Lookbook Magazine
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+                Browse colour stories, mix-and-match school wardrobes, corporate fit guides, and SA sizing charts with realistic 3D page turns—then tap any garment to view specs or add directly to your bag.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate({ page: 'magazine' })}
+                  className="inline-flex items-center gap-2 bg-[#E5C158] px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-[#0A0A0A] transition-colors hover:bg-white cursor-pointer"
+                >
+                  <BookOpen className="h-4 w-4" />
+                  <span>Open Interactive Magazine</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate({ page: 'shop', category: 'all' })}
+                  className="inline-flex items-center gap-2 border border-white/30 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:border-white hover:bg-white/10 cursor-pointer"
+                >
+                  <span>Browse Grid Store</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Interactive Book Preview Card */}
+            <div className="lg:col-span-6">
+              <button
+                type="button"
+                onClick={() => onNavigate({ page: 'magazine' })}
+                className="group relative mx-auto grid w-full max-w-xl grid-cols-2 overflow-hidden border border-white/15 bg-white text-left shadow-2xl transition-transform duration-300 hover:-translate-y-1 cursor-pointer"
+              >
+                <div className="border-r border-zinc-200 bg-[#FAF8F4] p-4 sm:p-5 flex flex-col justify-between">
+                  <div>
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0F2547]">
+                      Index · P.02
+                    </p>
+                    <p className="mt-1 font-display text-sm sm:text-base font-extrabold uppercase text-[#0A0A0A]">
+                      2026 Collections
+                    </p>
+                    <ul className="mt-3 space-y-1.5 text-[11px] text-zinc-600">
+                      <li className="flex justify-between border-b border-zinc-200 pb-1">
+                        <span>02 Graduation Regalia</span>
+                        <span className="font-mono">P.04</span>
+                      </li>
+                      <li className="flex justify-between border-b border-zinc-200 pb-1">
+                        <span>03 School Blazers &amp; Knit</span>
+                        <span className="font-mono">P.06</span>
+                      </li>
+                      <li className="flex justify-between border-b border-zinc-200 pb-1">
+                        <span>04 ECD Brights</span>
+                        <span className="font-mono">P.08</span>
+                      </li>
+                      <li className="flex justify-between">
+                        <span>05 Corporate &amp; Scrubs</span>
+                        <span className="font-mono">P.10</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#0F2547] group-hover:underline">
+                    <span>Click to Flip Pages</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </span>
+                </div>
+
+                <div className="relative bg-white p-3 sm:p-4 flex flex-col justify-between">
+                  <div className="aspect-[3/4] w-full overflow-hidden bg-[#F5F5F7]">
+                    <img
+                      src="/assets/catalog/grad-gown-crimson.jpg"
+                      alt="Tich & Al 2026 Lookbook Magazine Spread"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="mt-2 flex items-center justify-between text-[10px] font-bold text-[#0A0A0A]">
+                    <span>Academic Excellence</span>
+                    <span className="font-mono text-zinc-500">P.04</span>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Johannesburg Workshop & Direct WhatsApp */}
       <section className="border-t border-zinc-200 bg-[#F7F7F8] py-14 lg:py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">

@@ -1,4 +1,5 @@
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { PageRoute } from '../types';
 import {
   ALT_PHONE_DISPLAY,
   buildWhatsAppUrl,
@@ -6,13 +7,13 @@ import {
   COMPANY_REG,
   WHATSAPP_NUMBER_DISPLAY,
 } from '../utils/format';
-import { PageRoute } from './Navbar';
 
 interface FooterProps {
   onNavigate: (next: PageRoute) => void;
+  onOpenSizeGuide: () => void;
 }
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer({ onNavigate, onOpenSizeGuide }: FooterProps) {
   return (
     <footer className="bg-[#0A0A0A] text-white">
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10">
@@ -92,6 +93,15 @@ export function Footer({ onNavigate }: FooterProps) {
               <li>
                 <button
                   type="button"
+                  onClick={() => onNavigate({ page: 'magazine' })}
+                  className="transition-colors hover:text-white cursor-pointer"
+                >
+                  2026 Lookbook Magazine
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={() => onNavigate({ page: 'bulk' })}
                   className="transition-colors hover:text-white cursor-pointer"
                 >
@@ -105,6 +115,24 @@ export function Footer({ onNavigate }: FooterProps) {
                   className="transition-colors hover:text-white cursor-pointer"
                 >
                   About &amp; Workshop
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate({ page: 'orders' })}
+                  className="transition-colors hover:text-white cursor-pointer"
+                >
+                  Order Tracking
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenSizeGuide}
+                  className="transition-colors hover:text-white cursor-pointer"
+                >
+                  SA Size Guide
                 </button>
               </li>
               <li>

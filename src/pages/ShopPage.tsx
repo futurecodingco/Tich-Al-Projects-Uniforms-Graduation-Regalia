@@ -1,13 +1,15 @@
-import { ChevronRight, Search, SlidersHorizontal } from 'lucide-react';
+import { ChevronRight, SlidersHorizontal, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { PageRoute } from '../components/Navbar';
 import { ProductCard } from '../components/ProductCard';
 import { CATEGORIES, PRODUCTS } from '../data/products';
-import { CategoryId, Product } from '../types';
+import { CategoryId, PageRoute, Product } from '../types';
 
 interface ShopPageProps {
   initialCategory: CategoryId;
+  styleFilter?: string;
   searchQuery: string;
+  wishlistIds: string[];
+  onToggleSave: (productId: string) => void;
   onSearchChange: (q: string) => void;
   onNavigate: (next: PageRoute) => void;
   onQuickAdd: (product: Product, size: string, color: string) => void;
@@ -18,7 +20,10 @@ type PriceBracket = 'all' | 'under-350' | '350-750' | 'over-750';
 
 export function ShopPage({
   initialCategory,
+  styleFilter,
   searchQuery,
+  wishlistIds,
+  onToggleSave,
   onSearchChange,
   onNavigate,
   onQuickAdd,
@@ -29,10 +34,19 @@ export function ShopPage({
   const activeCategoryMeta =
     CATEGORIES.find((c) => c.id === initialCategory) ?? CATEGORIES[0];
 
+  const availableStyles = useMemo(() => {
+    const base =
+      initialCategory === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === initialCategory);
+    return Array.from(new Set(base.map((p) => p.styleTag)));
+  }, [initialCategory]);
+
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = PRODUCTS.filter((p) => {
       if (initialCategory !== 'all' && p.category !== initialCategory) return false;
+      if (styleFilter && p.styleTag.toLowerCase() !== styleFilter.toLowerCase()) return false;
       if (priceBracket === 'under-350' && p.price >= 350) return false;
       if (priceBracket === '350-750' && (p.price < 350 || p.price > 750)) return false;
       if (priceBracket === 'over-750' && p.price <= 750) return false;
@@ -40,6 +54,7 @@ export function ShopPage({
       return (
         p.name.toLowerCase().includes(q) ||
         p.categoryLabel.toLowerCase().includes(q) ||
+        p.styleTag.toLowerCase().includes(q) ||
         p.shortDesc.toLowerCase().includes(q) ||
         p.sku.toLowerCase().includes(q)
       );
@@ -48,7 +63,7 @@ export function ShopPage({
     if (sortBy === 'price-asc') return [...list].sort((a, b) => a.price - b.price);
     if (sortBy === 'price-desc') return [...list].sort((a, b) => b.price - a.price);
     return [...list].sort((a, b) => a.featuredOrder - b.featuredOrder);
-  }, [initialCategory, priceBracket, searchQuery, sortBy]);
+  }, [initialCategory, priceBracket, searchQuery, sortBy, styleFilter]);
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
@@ -72,16 +87,28 @@ export function ShopPage({
         {initialCategory !== 'all' && (
           <>
             <ChevronRight className="h-3.5 w-3.5" />
-            <span className="font-semibold text-[#0A0A0A]">{activeCategoryMeta.label}</span>
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'shop', category: initialCategory })}
+              className="hover:text-[#0A0A0A] cursor-pointer"
+            >
+              {activeCategoryMeta.label}
+            </button>
+          </>
+        )}
+        {styleFilter && (
+          <>
+            <ChevronRight className="h-3.5 w-3.5" />
+            <span className="font-semibold text-[#0A0A0A]">{styleFilter}</span>
           </>
         )}
       </nav>
 
-      {/* Page Heading & Toolbar */}
+      {/* Page Heading & Filters (Single Search Bar lives in Header—no duplicate search here) */}
       <div className="mt-5 flex flex-col gap-4 border-b border-zinc-200 pb-6 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[#0A0A0A] sm:text-4xl">
-            {activeCategoryMeta.label}
+            {styleFilter ? `${activeCategoryMeta.shortLabel} · ${styleFilter}` : activeCategoryMeta.label}
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-zinc-600">
             {activeCategoryMeta.description}{' '}
@@ -92,17 +119,27 @@ export function ShopPage({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2 border border-zinc-300 bg-white px-3 py-2 focus-within:border-[#0A0A0A]">
-            <Search className="h-3.5 w-3.5 text-zinc-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search styles or SKU..."
-              aria-label="Search catalog"
-              className="w-36 bg-transparent text-xs text-[#0A0A0A] placeholder:text-zinc-400 focus:outline-none sm:w-44"
-            />
-          </div>
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => onSearchChange('')}
+              className="inline-flex items-center gap-1.5 border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-medium text-[#0A0A0A] cursor-pointer"
+            >
+              <span>Search: &ldquo;{searchQuery}&rdquo;</span>
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+
+          {styleFilter && (
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'shop', category: initialCategory })}
+              className="inline-flex items-center gap-1.5 border border-[#0A0A0A] bg-zinc-50 px-3 py-2 text-xs font-medium text-[#0A0A0A] cursor-pointer"
+            >
+              <span>Style: {styleFilter}</span>
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
 
           <select
             value={priceBracket}
@@ -132,35 +169,47 @@ export function ShopPage({
         </div>
       </div>
 
-      {/* Category Filter Strip */}
-      <div className="flex items-center gap-2 overflow-x-auto py-5">
-        {CATEGORIES.map((cat) => {
-          const isSelected = initialCategory === cat.id;
-          return (
+      {/* Style Sub-Filters */}
+      {availableStyles.length > 1 && (
+        <div className="flex items-center gap-2 overflow-x-auto py-4">
+          <button
+            type="button"
+            onClick={() => onNavigate({ page: 'shop', category: initialCategory })}
+            className={`px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider whitespace-nowrap shrink-0 cursor-pointer ${
+              !styleFilter
+                ? 'bg-[#0A0A0A] text-white'
+                : 'border border-zinc-200 bg-white text-zinc-700 hover:border-[#0A0A0A]'
+            }`}
+          >
+            All Styles
+          </button>
+          {availableStyles.map((st) => (
             <button
-              key={cat.id}
+              key={st}
               type="button"
-              onClick={() => onNavigate({ page: 'shop', category: cat.id })}
-              className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                isSelected
+              onClick={() =>
+                onNavigate({ page: 'shop', category: initialCategory, style: st })
+              }
+              className={`px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider whitespace-nowrap shrink-0 cursor-pointer ${
+                styleFilter?.toLowerCase() === st.toLowerCase()
                   ? 'bg-[#0A0A0A] text-white'
                   : 'border border-zinc-200 bg-white text-zinc-700 hover:border-[#0A0A0A]'
               }`}
             >
-              {cat.shortLabel}
+              {st}
             </button>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      )}
 
       {/* 4-Column Product Grid */}
       {filteredProducts.length === 0 ? (
-        <div className="border border-zinc-200 bg-zinc-50 py-16 text-center">
+        <div className="mt-6 border border-zinc-200 bg-zinc-50 py-16 text-center">
           <p className="font-display text-lg font-bold text-[#0A0A0A]">
             No products matched your filters
           </p>
           <p className="mt-1 text-sm text-zinc-500">
-            Clear your search or price range to see all Tich &amp; Al uniform lines.
+            Clear your search, style, or price range to see all Tich &amp; Al uniform lines.
           </p>
           <button
             type="button"
@@ -175,11 +224,13 @@ export function ShopPage({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-12">
+        <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-12">
           {filteredProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
+              isSaved={wishlistIds.includes(product.id)}
+              onToggleSave={onToggleSave}
               onSelect={(p) => onNavigate({ page: 'product', productId: p.id })}
               onQuickAdd={onQuickAdd}
             />

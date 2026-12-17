@@ -39,3 +39,10 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #a1a1aa;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

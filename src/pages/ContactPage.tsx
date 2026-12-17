@@ -1,6 +1,6 @@
 import { ChevronRight, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { useState } from 'react';
-import { PageRoute } from '../components/Navbar';
+import { PageRoute } from '../types';
 import {
   ALT_PHONE_DISPLAY,
   buildWhatsAppUrl,

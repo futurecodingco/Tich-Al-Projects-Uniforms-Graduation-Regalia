@@ -1,6 +1,7 @@
 import {
   Check,
   ChevronRight,
+  Heart,
   MessageCircle,
   Minus,
   Plus,
@@ -9,14 +10,16 @@ import {
   Truck,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { PageRoute } from '../components/Navbar';
 import { ProductCard } from '../components/ProductCard';
 import { PRODUCTS } from '../data/products';
-import { Product } from '../types';
+import { PageRoute, Product } from '../types';
 import { buildWhatsAppUrl, formatZAR, WHATSAPP_NUMBER_DISPLAY } from '../utils/format';
 
 interface ProductDetailPageProps {
   productId: string;
+  wishlistIds: string[];
+  onToggleSave: (productId: string) => void;
+  onOpenSizeGuide: () => void;
   onNavigate: (next: PageRoute) => void;
   onAddToCart: (
     product: Product,
@@ -29,6 +32,9 @@ interface ProductDetailPageProps {
 
 export function ProductDetailPage({
   productId,
+  wishlistIds,
+  onToggleSave,
+  onOpenSizeGuide,
   onNavigate,
   onAddToCart,
 }: ProductDetailPageProps) {
@@ -39,7 +45,6 @@ export function ProductDetailPage({
   const [selectedColor, setSelectedColor] = useState(product.colors[0]?.name ?? 'Standard');
   const [quantity, setQuantity] = useState(1);
   const [embroideryNote, setEmbroideryNote] = useState('');
-  const [showSizeGuide, setShowSizeGuide] = useState(false);
 
   useEffect(() => {
     setActiveImageIdx(0);
@@ -47,9 +52,9 @@ export function ProductDetailPage({
     setSelectedColor(product.colors[0]?.name ?? 'Standard');
     setQuantity(1);
     setEmbroideryNote('');
-    setShowSizeGuide(false);
   }, [product]);
 
+  const isSaved = wishlistIds.includes(product.id);
   const isBulkTier = quantity >= product.bulkMinQty;
   const activeUnitPrice = isBulkTier ? product.bulkPrice : product.price;
   const lineTotal = activeUnitPrice * quantity;
@@ -98,10 +103,10 @@ export function ProductDetailPage({
         <span className="font-semibold text-[#0A0A0A]">{product.name}</span>
       </nav>
 
-      {/* Main 2-Column Contiguous Purchase Module */}
+      {/* Contiguous Purchase Module */}
       <div className="mt-6 grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-        {/* Left: Sticky Multi-Image Studio Gallery */}
-        <div className="lg:col-span-7 lg:sticky lg:top-24">
+        {/* Left: Sticky Gallery */}
+        <div className="lg:col-span-7 lg:sticky lg:top-32">
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:gap-4">
             {product.images.length > 1 && (
               <div className="flex gap-2.5 overflow-x-auto sm:flex-col sm:w-20 sm:shrink-0">
@@ -138,12 +143,23 @@ export function ProductDetailPage({
           </div>
         </div>
 
-        {/* Right: Sticky Purchase Controls */}
-        <form onSubmit={handleSubmit} className="lg:col-span-5 lg:sticky lg:top-24">
-          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-zinc-500">
-            <span>{product.categoryLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono">{product.sku}</span>
+        {/* Right: Purchase Controls */}
+        <form onSubmit={handleSubmit} className="lg:col-span-5 lg:sticky lg:top-32">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-zinc-500">
+              <span>{product.categoryLabel}</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono">{product.sku}</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onToggleSave(product.id)}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-600 hover:text-[#0A0A0A] cursor-pointer"
+            >
+              <Heart className={`h-4 w-4 ${isSaved ? 'fill-[#0A0A0A] text-[#0A0A0A]' : ''}`} />
+              <span>{isSaved ? 'Saved' : 'Save'}</span>
+            </button>
           </div>
 
           <h1 className="mt-2 font-display text-2xl font-extrabold text-[#0A0A0A] sm:text-3xl">
@@ -204,11 +220,11 @@ export function ProductDetailPage({
               </span>
               <button
                 type="button"
-                onClick={() => setShowSizeGuide((prev) => !prev)}
+                onClick={onOpenSizeGuide}
                 className="inline-flex items-center gap-1 text-xs font-medium text-zinc-600 underline-offset-2 hover:text-[#0A0A0A] hover:underline cursor-pointer"
               >
                 <Ruler className="h-3.5 w-3.5" />
-                <span>{showSizeGuide ? 'Hide Size Guide' : 'SA Size Guide'}</span>
+                <span>SA Size Chart</span>
               </button>
             </div>
 
@@ -228,15 +244,6 @@ export function ProductDetailPage({
                 </button>
               ))}
             </div>
-
-            {showSizeGuide && (
-              <div className="mt-3 border border-zinc-200 bg-zinc-50 p-3.5 text-xs text-zinc-600">
-                <p className="font-semibold text-[#0A0A0A]">South African Standard Fit Guide</p>
-                <p className="mt-1 leading-relaxed">
-                  ECD &amp; School Ages (1-2Y to 14-15Y) follow standard SA learner chest/height specs. Adult sizes S (34-36), M (38), L (40-42), XL (44), 2XL (46-48), 3XL (50+). Group fittings available at our President Street studio in JHB CBD.
-                </p>
-              </div>
-            )}
           </div>
 
           {/* Embroidery Note */}
@@ -366,6 +373,8 @@ export function ProductDetailPage({
               <ProductCard
                 key={rel.id}
                 product={rel}
+                isSaved={wishlistIds.includes(rel.id)}
+                onToggleSave={onToggleSave}
                 onSelect={(p) => onNavigate({ page: 'product', productId: p.id })}
                 onQuickAdd={(p, size, color) => onAddToCart(p, size, color, 1)}
               />

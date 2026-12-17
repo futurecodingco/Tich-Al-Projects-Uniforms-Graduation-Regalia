@@ -7,6 +7,24 @@ export interface CategoryMeta {
   description: string;
 }
 
+export interface MegaMenuColumn {
+  heading: string;
+  links: {
+    label: string;
+    category: CategoryId;
+    style?: string;
+    action?: 'bulk' | 'size-guide' | 'whatsapp' | 'orders';
+  }[];
+}
+
+export interface MegaMenuConfig {
+  id: CategoryId;
+  title: string;
+  featureImage: string;
+  featureCaption: string;
+  columns: MegaMenuColumn[];
+}
+
 export const CATEGORIES: CategoryMeta[] = [
   {
     id: 'all',
@@ -35,22 +53,216 @@ export const CATEGORIES: CategoryMeta[] = [
   {
     id: 'corporate',
     label: 'Corporate & Medical Scrubs',
-    shortLabel: 'Corporate',
-    description: 'Clinical scrub sets, hospitality tunics, mandarin collars, and branded golf shirts.',
+    shortLabel: 'Corporate & Scrubs',
+    description: 'Clinical scrub sets, hospitality tunics, mandarin collars, hoodies, and puffers.',
   },
   {
     id: 'workwear',
     label: 'Hi-Vis & Workwear',
-    shortLabel: 'Workwear',
+    shortLabel: 'Hi-Vis Workwear',
     description: 'Two-tone reflective conti suits, insulated parkas, and industrial safety shirts.',
   },
   {
     id: 'church',
     label: 'Church & Faith Uniforms',
-    shortLabel: 'Church',
+    shortLabel: 'Church & Faith',
     description: 'Tailored clergy cassocks, guild dresses, and ceremonial sashes.',
   },
 ];
+
+export const MEGA_MENUS: Record<Exclude<CategoryId, 'all'>, MegaMenuConfig> = {
+  graduation: {
+    id: 'graduation',
+    title: 'Graduation Regalia',
+    featureImage: '/assets/catalog/grad-gown-crimson.jpg',
+    featureCaption: 'Shop Graduation Regalia',
+    columns: [
+      {
+        heading: 'Shop Graduation',
+        links: [
+          { label: 'Shop All Regalia', category: 'graduation' },
+          { label: 'Degree Full Sets (R1,200)', category: 'graduation', style: 'Degree' },
+          { label: 'Diploma Full Sets (R1,000)', category: 'graduation', style: 'Diploma' },
+          { label: 'ECD & Pre-School Grad Kits', category: 'graduation', style: 'Junior' },
+          { label: 'Ceremony Rental (R300)', category: 'graduation', style: 'Rental' },
+        ],
+      },
+      {
+        heading: 'By Component',
+        links: [
+          { label: 'Academic Gowns', category: 'graduation', style: 'Gown' },
+          { label: 'Mortarboard Caps & Tassels', category: 'graduation', style: 'Accessories' },
+          { label: 'Satin Honour Sashes & Stoles', category: 'graduation', style: 'Degree' },
+        ],
+      },
+      {
+        heading: 'Institutional Services',
+        links: [
+          { label: 'Bulk College & Varsity Quotes', category: 'graduation', action: 'bulk' },
+          { label: 'Gown Length Size Guide', category: 'graduation', action: 'size-guide' },
+          { label: 'Book JHB Fitting on WhatsApp', category: 'graduation', action: 'whatsapp' },
+        ],
+      },
+    ],
+  },
+  school: {
+    id: 'school',
+    title: 'School Uniforms & Sportswear',
+    featureImage: '/assets/catalog/school-prep-blazer-set.jpg',
+    featureCaption: 'Shop Schoolwear',
+    columns: [
+      {
+        heading: 'Shop Schoolwear',
+        links: [
+          { label: 'Shop All School Uniforms', category: 'school' },
+          { label: 'Piped School Blazers', category: 'school', style: 'Blazers' },
+          { label: 'Prefect Braided Blazers', category: 'school', style: 'Blazers' },
+          { label: 'Box-Pleat Pinafores', category: 'school', style: 'Dresses' },
+        ],
+      },
+      {
+        heading: 'Knitwear & Active',
+        links: [
+          { label: 'V-Neck Knit Jerseys', category: 'school', style: 'Knitwear' },
+          { label: 'Buttoned School Cardigans', category: 'school', style: 'Knitwear' },
+          { label: '2-Pc School Tracksuits', category: 'school', style: 'Tracksuits' },
+          { label: 'Match-Day Sports Kits', category: 'school', style: 'Sports' },
+          { label: 'Piped Sports Golf Shirts', category: 'school', style: 'Sports' },
+        ],
+      },
+      {
+        heading: 'School Procurement',
+        links: [
+          { label: 'Custom School Crest Embroidery', category: 'school', action: 'bulk' },
+          { label: 'SA Learner Size Chart', category: 'school', action: 'size-guide' },
+          { label: 'Speak With Uniform Desk', category: 'school', action: 'whatsapp' },
+        ],
+      },
+    ],
+  },
+  ecd: {
+    id: 'ecd',
+    title: 'ECD & Pre-School Sets',
+    featureImage: '/assets/catalog/ecd-summer-set-sky.jpg',
+    featureCaption: 'Shop ECD & Crèche Sets',
+    columns: [
+      {
+        heading: 'Value Bundles',
+        links: [
+          { label: 'Shop All ECD Uniforms', category: 'ecd' },
+          { label: '2-Piece Summer Set (R250)', category: 'ecd', style: 'Summer Sets' },
+          { label: '3-Piece Summer + Hat (R300)', category: 'ecd', style: 'Summer Sets' },
+          { label: 'Embroidered Winter Tracksuit (R300)', category: 'ecd', style: 'Tracksuits' },
+        ],
+      },
+      {
+        heading: 'By Garment',
+        links: [
+          { label: 'Academy Polo Shirts', category: 'ecd', style: 'Polos' },
+          { label: 'Wide-Brim Sun Hats', category: 'ecd', style: 'Summer Sets' },
+          { label: 'Explorer Tracksuit Bundles', category: 'ecd', style: 'Tracksuits' },
+        ],
+      },
+      {
+        heading: 'Crèche Support',
+        links: [
+          { label: 'Academy Logo Embroidery', category: 'ecd', action: 'bulk' },
+          { label: 'Ages 1Y – 7Y Size Guide', category: 'ecd', action: 'size-guide' },
+          { label: 'Order via WhatsApp', category: 'ecd', action: 'whatsapp' },
+        ],
+      },
+    ],
+  },
+  corporate: {
+    id: 'corporate',
+    title: 'Corporate, Medical & Hospitality',
+    featureImage: '/assets/catalog/scrub-sky-blue-set.jpg',
+    featureCaption: 'Shop Corporate & Scrubs',
+    columns: [
+      {
+        heading: 'Healthcare & Clinic',
+        links: [
+          { label: 'Shop All Corporate & Scrubs', category: 'corporate' },
+          { label: 'V-Neck Medical Scrub Sets', category: 'corporate', style: 'Scrubs' },
+          { label: 'Pleated Clinic Tunic Dresses', category: 'corporate', style: 'Tunics' },
+        ],
+      },
+      {
+        heading: 'Hospitality & Outerwear',
+        links: [
+          { label: 'Mandarin Collar Sets', category: 'corporate', style: 'Hospitality' },
+          { label: 'Piped Salon & Housekeeper Tunics', category: 'corporate', style: 'Tunics' },
+          { label: 'Embroidered Team Hoodies', category: 'corporate', style: 'Outerwear' },
+          { label: 'Quilted Winter Puffer Jackets', category: 'corporate', style: 'Outerwear' },
+        ],
+      },
+      {
+        heading: 'Team Branding',
+        links: [
+          { label: 'Bulk Staff Kit Quote', category: 'corporate', action: 'bulk' },
+          { label: 'Adult Size Guide (XS–4XL)', category: 'corporate', action: 'size-guide' },
+          { label: 'Chat on WhatsApp', category: 'corporate', action: 'whatsapp' },
+        ],
+      },
+    ],
+  },
+  workwear: {
+    id: 'workwear',
+    title: 'Hi-Vis & Industrial Workwear',
+    featureImage: '/assets/catalog/workwear-hivis-jackets.jpg',
+    featureCaption: 'Shop Hi-Vis Workwear',
+    columns: [
+      {
+        heading: 'Safety & Outerwear',
+        links: [
+          { label: 'Shop All Hi-Vis Workwear', category: 'workwear' },
+          { label: 'Two-Tone Hi-Vis Jackets (R265)', category: 'workwear', style: 'Jackets' },
+          { label: 'Insulated Reflective Parkas', category: 'workwear', style: 'Jackets' },
+          { label: 'Fluoro Lime Hooded Jackets', category: 'workwear', style: 'Jackets' },
+        ],
+      },
+      {
+        heading: 'Conti Suits & Shirts',
+        links: [
+          { label: '2-Piece Reflective Conti Suits', category: 'workwear', style: 'Conti Suits' },
+          { label: 'Two-Tone Reflective Work Shirts', category: 'workwear', style: 'Shirts' },
+        ],
+      },
+      {
+        heading: 'Industrial Supply',
+        links: [
+          { label: 'Bulk Site & Fleet Orders', category: 'workwear', action: 'bulk' },
+          { label: 'Workwear Sizing (32–46)', category: 'workwear', action: 'size-guide' },
+          { label: 'Speak With Sales Desk', category: 'workwear', action: 'whatsapp' },
+        ],
+      },
+    ],
+  },
+  church: {
+    id: 'church',
+    title: 'Church & Faith Uniforms',
+    featureImage: '/assets/catalog/church-cassock-magenta.jpg',
+    featureCaption: 'Shop Church Vestments',
+    columns: [
+      {
+        heading: 'Liturgical & Guild',
+        links: [
+          { label: 'Shop All Church Uniforms', category: 'church' },
+          { label: 'Clergy Cassocks & Cinctures', category: 'church', style: 'Cassocks' },
+          { label: "Women's Guild & Choir Dresses", category: 'church', style: 'Guild Dresses' },
+        ],
+      },
+      {
+        heading: 'Congregation Orders',
+        links: [
+          { label: 'Group Choir & Guild Tailoring', category: 'church', action: 'bulk' },
+          { label: 'Adult Dress & Robe Sizing', category: 'church', action: 'size-guide' },
+          { label: 'WhatsApp Consultation', category: 'church', action: 'whatsapp' },
+        ],
+      },
+    ],
+  },
+};
 
 export const PRODUCTS: Product[] = [
   {
@@ -59,6 +271,7 @@ export const PRODUCTS: Product[] = [
     name: 'Degree Full Graduation Regalia Set',
     category: 'graduation',
     categoryLabel: 'Graduation Regalia',
+    styleTag: 'Degree',
     price: 1200,
     bulkPrice: 1050,
     bulkMinQty: 10,
@@ -69,13 +282,11 @@ export const PRODUCTS: Product[] = [
     fabric: '100% Heavyweight Matte Academic Gabardine · Satin Trim',
     images: [
       '/assets/catalog/grad-gown-maroon-flat.jpg',
-      '/assets/catalog/grad-gown-crimson.jpg',
-      '/assets/catalog/grad-gown-classic-black.jpg',
       '/assets/catalog/grad-mortarboard-caps.jpg',
     ],
     colors: [
-      { name: 'Black / Crimson', hex: '#991B1B' },
       { name: 'Maroon / Charcoal', hex: '#7F1D1D' },
+      { name: 'Black / Crimson', hex: '#991B1B' },
       { name: 'Black / Royal Gold', hex: '#0F2547' },
     ],
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
@@ -88,6 +299,7 @@ export const PRODUCTS: Product[] = [
     name: 'Diploma Full Graduation Set',
     category: 'graduation',
     categoryLabel: 'Graduation Regalia',
+    styleTag: 'Diploma',
     price: 1000,
     bulkPrice: 880,
     bulkMinQty: 10,
@@ -98,7 +310,6 @@ export const PRODUCTS: Product[] = [
     fabric: 'Breathable Matte Poly-Twill · Satin Sash',
     images: [
       '/assets/catalog/grad-gown-crimson.jpg',
-      '/assets/catalog/grad-gown-classic-black.jpg',
       '/assets/catalog/grad-mortarboard-caps.jpg',
     ],
     colors: [
@@ -116,6 +327,7 @@ export const PRODUCTS: Product[] = [
     name: 'ECD & Pre-School Graduation Kit',
     category: 'graduation',
     categoryLabel: 'Graduation Regalia',
+    styleTag: 'Junior',
     price: 380,
     bulkPrice: 320,
     bulkMinQty: 15,
@@ -124,10 +336,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Designed specifically for Early Childhood Development centres and primary school ceremonies. Soft lightweight drape that keeps young graduates comfortable, complete with matching mini mortarboard and elastic fit band.',
     fabric: 'Soft-Touch Poly-Poplin · Satin Stole',
-    images: [
-      '/assets/catalog/grad-gown-ecd-junior.jpg',
-      '/assets/catalog/grad-gown-crimson.jpg',
-    ],
+    images: ['/assets/catalog/grad-gown-ecd-junior.jpg'],
     colors: [
       { name: 'Black / Red', hex: '#DC2626' },
       { name: 'Black / Royal Blue', hex: '#2563EB' },
@@ -143,6 +352,7 @@ export const PRODUCTS: Product[] = [
     name: 'Graduation Regalia Ceremony Rental',
     category: 'graduation',
     categoryLabel: 'Graduation Regalia',
+    styleTag: 'Rental',
     price: 300,
     bulkPrice: 250,
     bulkMinQty: 20,
@@ -151,11 +361,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Affordable single-ceremony hire package for graduates and institutions. Cleaned, pressed, and fitted from our President Street studio in Johannesburg CBD, with group delivery available across Gauteng and South Africa.',
     fabric: 'Pressed Matte Gabardine · Includes Gown, Hat & Sash',
-    images: [
-      '/assets/catalog/grad-gown-classic-black.jpg',
-      '/assets/catalog/grad-mortarboard-caps.jpg',
-      '/assets/catalog/grad-gown-crimson.jpg',
-    ],
+    images: ['/assets/catalog/grad-gown-classic-black.jpg'],
     colors: [
       { name: 'Black / Gold', hex: '#C59B27' },
       { name: 'Black / Crimson', hex: '#B91C1C' },
@@ -166,11 +372,36 @@ export const PRODUCTS: Product[] = [
     featuredOrder: 11,
   },
   {
+    id: 'grad-mortarboard-cap',
+    sku: 'TA-GRD-005',
+    name: 'Mortarboard Graduation Cap & Tassel',
+    category: 'graduation',
+    categoryLabel: 'Graduation Regalia',
+    styleTag: 'Accessories',
+    price: 180,
+    bulkPrice: 145,
+    bulkMinQty: 20,
+    shortDesc: 'Structured matte-black academic mortarboard cap with braided faculty tassel.',
+    description:
+      'Rigid reinforced square mortarboard crown with comfortable elasticated inner headband and removable year/faculty tassel. Supplied individually or in bulk for colleges and ECD centres.',
+    fabric: 'Rigid Buckram Crown · Matte Gabardine Wrap',
+    images: ['/assets/catalog/grad-mortarboard-caps.jpg'],
+    colors: [
+      { name: 'Black / Gold Tassel', hex: '#C59B27' },
+      { name: 'Black / Red Tassel', hex: '#DC2626' },
+      { name: 'Maroon / Maroon Tassel', hex: '#7F1D1D' },
+    ],
+    sizes: ['Junior', 'Adult S-M', 'Adult L-XL'],
+    customizable: false,
+    featuredOrder: 22,
+  },
+  {
     id: 'school-prep-blazer-set',
     sku: 'TA-SCH-001',
     name: 'Heritage Piped School Blazer Ensemble',
     category: 'school',
     categoryLabel: 'Schoolwear',
+    styleTag: 'Blazers',
     price: 680,
     bulkPrice: 590,
     bulkMinQty: 20,
@@ -181,13 +412,12 @@ export const PRODUCTS: Product[] = [
     fabric: '65% Polyester / 35% Viscose Suiting · Full Satin Lining',
     images: [
       '/assets/catalog/school-prep-blazer-set.jpg',
-      '/assets/catalog/school-braided-blazer.jpg',
       '/assets/catalog/school-uniform-collection.jpg',
     ],
     colors: [
       { name: 'Navy / Crimson Trim', hex: '#0F2547' },
-      { name: 'Navy / Gold Braid', hex: '#C59B27' },
       { name: 'Bottle Green', hex: '#14532D' },
+      { name: 'Maroon', hex: '#7F1D1D' },
     ],
     sizes: ['6-7Y', '8-9Y', '10-11Y', '12-13Y', 'S', 'M', 'L', 'XL'],
     customizable: true,
@@ -199,6 +429,7 @@ export const PRODUCTS: Product[] = [
     name: 'Prefect Braided Ceremonial Blazer',
     category: 'school',
     categoryLabel: 'Schoolwear',
+    styleTag: 'Blazers',
     price: 750,
     bulkPrice: 650,
     bulkMinQty: 15,
@@ -207,10 +438,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Elevated prefect and honours blazer crafted with woven metallic-gold cord braiding along collar, front placket, and pocket flaps. Custom school badge embroidery included on bulk institutional runs.',
     fabric: 'Heavyweight Suiting Gabardine · Woven Trim Braid',
-    images: [
-      '/assets/catalog/school-braided-blazer.jpg',
-      '/assets/catalog/school-prep-blazer-set.jpg',
-    ],
+    images: ['/assets/catalog/school-braided-blazer.jpg'],
     colors: [
       { name: 'Navy / Gold Braid', hex: '#0F2547' },
       { name: 'Maroon / Gold Braid', hex: '#7F1D1D' },
@@ -225,6 +453,7 @@ export const PRODUCTS: Product[] = [
     name: 'Box-Pleat School Pinafore Dress',
     category: 'school',
     categoryLabel: 'Schoolwear',
+    styleTag: 'Dresses',
     price: 295,
     bulkPrice: 250,
     bulkMinQty: 25,
@@ -250,26 +479,24 @@ export const PRODUCTS: Product[] = [
   {
     id: 'school-vneck-knit-jersey',
     sku: 'TA-SCH-004',
-    name: 'Striped Trim V-Neck School Jersey & Slipover',
+    name: 'Striped Trim V-Neck School Jersey',
     category: 'school',
     categoryLabel: 'Schoolwear',
+    styleTag: 'Knitwear',
     price: 260,
     bulkPrice: 220,
     bulkMinQty: 25,
-    shortDesc: 'Anti-pill acrylic knit pullover with twin contrast V-neck & cuff stripes.',
+    shortDesc: 'Anti-pill acrylic knit pullover & slipover with twin contrast V-neck stripes.',
     description:
-      'Warm, breathable 12-gauge knitwear engineered to resist pilling and retain collar shape term after term. Available as full long-sleeve pullover, sleeveless slipover vest, or buttoned cardigan.',
+      'Warm, breathable 12-gauge knitwear engineered to resist pilling and retain collar shape term after term. Available as full long-sleeve pullover or sleeveless slipover vest.',
     fabric: '100% High-Bulk Anti-Pill Acrylic Knit',
     images: [
       '/assets/catalog/school-knit-jersey.jpg',
-      '/assets/catalog/school-cardigan-navy.jpg',
-      '/assets/catalog/school-cream-cardigan.jpg',
       '/assets/catalog/school-knitwear-lineup.jpg',
     ],
     colors: [
       { name: 'Navy / Red Trim', hex: '#0F2547' },
       { name: 'Crimson / Black Trim', hex: '#DC2626' },
-      { name: 'Navy / Sky Trim', hex: '#38BDF8' },
       { name: 'Bottle Green', hex: '#14532D' },
     ],
     sizes: ['4-5Y', '6-7Y', '8-9Y', '10-11Y', '12-13Y', 'S', 'M', 'L'],
@@ -277,11 +504,38 @@ export const PRODUCTS: Product[] = [
     featuredOrder: 12,
   },
   {
+    id: 'school-button-cardigan',
+    sku: 'TA-SCH-005',
+    name: 'Buttoned School Knit Cardigan',
+    category: 'school',
+    categoryLabel: 'Schoolwear',
+    styleTag: 'Knitwear',
+    price: 285,
+    bulkPrice: 245,
+    bulkMinQty: 25,
+    shortDesc: 'Contrast-trimmed front-button school cardigan in navy or cream.',
+    description:
+      'Soft, non-itchy knit cardigan featuring contrast placket ribbing, dyed-to-match buttons, and reinforced elbow cuffs. Ideal layering piece over white school shirts.',
+    fabric: '100% Soft-Spun Anti-Pill Acrylic',
+    images: [
+      '/assets/catalog/school-cardigan-navy.jpg',
+      '/assets/catalog/school-cream-cardigan.jpg',
+    ],
+    colors: [
+      { name: 'Navy / Sky Trim', hex: '#0F2547' },
+      { name: 'Cream / Navy Trim', hex: '#E5E7EB' },
+    ],
+    sizes: ['4-5Y', '6-7Y', '8-9Y', '10-11Y', '12-13Y', 'S', 'M', 'L'],
+    customizable: true,
+    featuredOrder: 20,
+  },
+  {
     id: 'school-tracksuit-pro',
     sku: 'TA-TRK-001',
     name: '2-Piece Institutional School Tracksuit',
     category: 'school',
     categoryLabel: 'Schoolwear',
+    styleTag: 'Tracksuits',
     price: 395,
     bulkPrice: 340,
     bulkMinQty: 20,
@@ -308,9 +562,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'school-sports-team-kit',
     sku: 'TA-TRK-002',
-    name: 'Match-Day School Sports Polo & Skort/Short Kit',
+    name: 'Match-Day School Sports Kit',
     category: 'school',
     categoryLabel: 'Schoolwear',
+    styleTag: 'Sports',
     price: 340,
     bulkPrice: 290,
     bulkMinQty: 20,
@@ -318,17 +573,37 @@ export const PRODUCTS: Product[] = [
     description:
       'Built for school athletics, netball, soccer, and PE days. Quick-dry pique knit top with contrast piping and crest embroidery paired with breathable stretch sports bottoms.',
     fabric: '180gsm Moisture-Wicking Birdseye Mesh',
-    images: [
-      '/assets/catalog/school-sports-kit.jpg',
-      '/assets/catalog/corp-golf-shirt.jpg',
-    ],
+    images: ['/assets/catalog/school-sports-kit.jpg'],
     colors: [
       { name: 'Navy / Crimson', hex: '#0F2547' },
-      { name: 'Navy / Lime', hex: '#65A30D' },
+      { name: 'Navy / White', hex: '#1E293B' },
     ],
     sizes: ['6-7Y', '8-9Y', '10-11Y', '12-13Y', 'S', 'M', 'L', 'XL'],
     customizable: true,
     featuredOrder: 15,
+  },
+  {
+    id: 'school-sports-golf-shirt',
+    sku: 'TA-TRK-003',
+    name: 'Piped Performance School Golf Shirt',
+    category: 'school',
+    categoryLabel: 'Schoolwear',
+    styleTag: 'Sports',
+    price: 195,
+    bulkPrice: 165,
+    bulkMinQty: 25,
+    shortDesc: 'Breathable colour-panel sports golf shirt with custom crest embroidery.',
+    description:
+      'Two-tone athletic golf shirt with contrast side-seam panels, structured knitted collar, and moisture-managing weave for PE classes, staff uniforms, and school tours.',
+    fabric: '185gsm Breathable Pique Poly-Cotton',
+    images: ['/assets/catalog/corp-golf-shirt.jpg'],
+    colors: [
+      { name: 'Navy / Neon Lime', hex: '#65A30D' },
+      { name: 'Navy / Crimson', hex: '#991B1B' },
+    ],
+    sizes: ['6-7Y', '8-9Y', '10-11Y', '12-13Y', 'S', 'M', 'L', 'XL', '2XL'],
+    customizable: true,
+    featuredOrder: 24,
   },
   {
     id: 'ecd-summer-2pc',
@@ -336,6 +611,7 @@ export const PRODUCTS: Product[] = [
     name: 'ECD 2-Piece Embroidered Summer Set',
     category: 'ecd',
     categoryLabel: 'ECD & Pre-School',
+    styleTag: 'Summer Sets',
     price: 250,
     bulkPrice: 215,
     bulkMinQty: 20,
@@ -344,15 +620,10 @@ export const PRODUCTS: Product[] = [
     description:
       'Our iconic R250 ECD summer set. Soft combed cotton-rich pique polo paired with elastic-waist play shorts featuring contrast piping and vibrant crèche/academy logo embroidery.',
     fabric: 'Soft Cotton-Rich Pique & Combed Interlock',
-    images: [
-      '/assets/catalog/ecd-summer-set-sky.jpg',
-      '/assets/catalog/ecd-polo-kids.jpg',
-      '/assets/catalog/ecd-khaki-orange-set.jpg',
-    ],
+    images: ['/assets/catalog/ecd-summer-set-sky.jpg'],
     colors: [
       { name: 'Sky Blue / Yellow', hex: '#38BDF8' },
       { name: 'Royal Blue / Gold', hex: '#2563EB' },
-      { name: 'Navy / Burnt Orange', hex: '#EA580C' },
     ],
     sizes: ['1-2Y', '2-3Y', '3-4Y', '4-5Y', '5-6Y', '6-7Y'],
     customizable: true,
@@ -364,6 +635,7 @@ export const PRODUCTS: Product[] = [
     name: 'ECD 3-Piece Summer Set + Sun Hat',
     category: 'ecd',
     categoryLabel: 'ECD & Pre-School',
+    styleTag: 'Summer Sets',
     price: 300,
     bulkPrice: 260,
     bulkMinQty: 20,
@@ -372,14 +644,9 @@ export const PRODUCTS: Product[] = [
     description:
       'Complete sun-smart pre-school summer kit at R300. Features our durable embroidered ECD polo and elastic shorts bundled with a matching wide-brim bucket sun hat with chin cord.',
     fabric: 'Breathable Pique Cotton · Heavy Twill Sun Hat',
-    images: [
-      '/assets/catalog/ecd-sun-hat.jpg',
-      '/assets/catalog/ecd-khaki-orange-set.jpg',
-      '/assets/catalog/ecd-summer-set-sky.jpg',
-    ],
+    images: ['/assets/catalog/ecd-sun-hat.jpg'],
     colors: [
       { name: 'Sky Blue / Yellow', hex: '#38BDF8' },
-      { name: 'Khaki / Orange', hex: '#D97706' },
       { name: 'Navy / Red', hex: '#DC2626' },
     ],
     sizes: ['1-2Y', '2-3Y', '3-4Y', '4-5Y', '5-6Y', '6-7Y'],
@@ -392,6 +659,7 @@ export const PRODUCTS: Product[] = [
     name: 'ECD Embroidered Winter Tracksuit',
     category: 'ecd',
     categoryLabel: 'ECD & Pre-School',
+    styleTag: 'Tracksuits',
     price: 300,
     bulkPrice: 265,
     bulkMinQty: 20,
@@ -403,16 +671,57 @@ export const PRODUCTS: Product[] = [
     images: [
       '/assets/catalog/ecd-tracksuit-yellow-sky.jpg',
       '/assets/catalog/tracksuit-hooded-blue.jpg',
-      '/assets/catalog/ecd-khaki-orange-set.jpg',
     ],
     colors: [
       { name: 'Gold / Sky Blue', hex: '#FACC15' },
       { name: 'Royal / Orange', hex: '#2563EB' },
-      { name: 'Khaki / Orange', hex: '#CA8A04' },
     ],
     sizes: ['1-2Y', '2-3Y', '3-4Y', '4-5Y', '5-6Y', '6-7Y'],
     customizable: true,
     featuredOrder: 8,
+  },
+  {
+    id: 'ecd-academy-polo',
+    sku: 'TA-ECD-004',
+    name: 'ECD Contrast Academy Polo Shirt',
+    category: 'ecd',
+    categoryLabel: 'ECD & Pre-School',
+    styleTag: 'Polos',
+    price: 150,
+    bulkPrice: 125,
+    bulkMinQty: 25,
+    shortDesc: 'Colour-block shoulder & collar ECD polo shirt with full-colour academy logo.',
+    description:
+      'Bright, joyful crèche and pre-school golf shirt featuring two-tone shoulder panels, soft rib collar, and high-definition embroidered academy badge.',
+    fabric: '190gsm Combed Cotton-Rich Pique',
+    images: ['/assets/catalog/ecd-polo-kids.jpg'],
+    colors: [
+      { name: 'Royal / Gold', hex: '#2563EB' },
+      { name: 'Gold / Royal', hex: '#FACC15' },
+    ],
+    sizes: ['1-2Y', '2-3Y', '3-4Y', '4-5Y', '5-6Y', '6-7Y'],
+    customizable: true,
+    featuredOrder: 21,
+  },
+  {
+    id: 'ecd-khaki-explorer-bundle',
+    sku: 'TA-ECD-005',
+    name: 'ECD Khaki & Orange Explorer Uniform Bundle',
+    category: 'ecd',
+    categoryLabel: 'ECD & Pre-School',
+    styleTag: 'Tracksuits',
+    price: 380,
+    bulkPrice: 330,
+    bulkMinQty: 20,
+    shortDesc: 'Coordinated khaki & orange ECD tracksuit, summer polo, shorts & bush sun hat.',
+    description:
+      'Complete multi-season ECD academy pack in earthy khaki and burnt orange, including embroidered tracksuit, contrast polo, play shorts, and matching wide-brim bush hat.',
+    fabric: 'Brushed Tricot & Heavy Twill Sun Hat',
+    images: ['/assets/catalog/ecd-khaki-orange-set.jpg'],
+    colors: [{ name: 'Khaki / Burnt Orange', hex: '#EA580C' }],
+    sizes: ['1-2Y', '2-3Y', '3-4Y', '4-5Y', '5-6Y', '6-7Y'],
+    customizable: true,
+    featuredOrder: 25,
   },
   {
     id: 'corp-medical-scrub-set',
@@ -420,6 +729,7 @@ export const PRODUCTS: Product[] = [
     name: 'Clinical V-Neck Medical Scrub Set',
     category: 'corporate',
     categoryLabel: 'Corporate & Scrubs',
+    styleTag: 'Scrubs',
     price: 420,
     bulkPrice: 360,
     bulkMinQty: 15,
@@ -449,6 +759,7 @@ export const PRODUCTS: Product[] = [
     name: 'Mandarin Collar Corporate & Hospitality Set',
     category: 'corporate',
     categoryLabel: 'Corporate & Scrubs',
+    styleTag: 'Hospitality',
     price: 480,
     bulkPrice: 410,
     bulkMinQty: 15,
@@ -456,14 +767,9 @@ export const PRODUCTS: Product[] = [
     description:
       'Modern front-of-house, salon, hospitality, and corporate team uniform. Features concealed front closures, crisp contrast piping along collar and pocket hems, and optional company logo embroidery.',
     fabric: 'Stretch Gabardine · Stain-Release Finish',
-    images: [
-      '/assets/catalog/corp-mandarin-black.jpg',
-      '/assets/catalog/corp-tunic-charcoal.jpg',
-      '/assets/catalog/corp-tunic-navy.jpg',
-    ],
+    images: ['/assets/catalog/corp-mandarin-black.jpg'],
     colors: [
       { name: 'Jet Black / Gold', hex: '#18181B' },
-      { name: 'Charcoal / Sky', hex: '#3F3F46' },
       { name: 'Navy / White', hex: '#0F2547' },
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'],
@@ -471,11 +777,38 @@ export const PRODUCTS: Product[] = [
     featuredOrder: 14,
   },
   {
-    id: 'corp-pleated-housekeeping-dress',
-    sku: 'TA-CRP-003',
-    name: 'Pleated Hospitality & Healthcare Tunic Dress',
+    id: 'corp-piped-work-tunic',
+    sku: 'TA-CRP-005',
+    name: 'Piped Corporate & Salon Work Tunic',
     category: 'corporate',
     categoryLabel: 'Corporate & Scrubs',
+    styleTag: 'Tunics',
+    price: 360,
+    bulkPrice: 310,
+    bulkMinQty: 15,
+    shortDesc: 'Zip-front short-sleeve corporate tunic with contrast collar & pocket piping.',
+    description:
+      'Practical button/zip-front tunic tailored for childcare educators, salons, housekeeping teams, and reception staff. Deep lower utility pockets with durable contrast piping.',
+    fabric: 'Easy-Care Poly-Cotton Twill',
+    images: [
+      '/assets/catalog/corp-tunic-charcoal.jpg',
+      '/assets/catalog/corp-tunic-navy.jpg',
+    ],
+    colors: [
+      { name: 'Charcoal / Sky Piping', hex: '#3F3F46' },
+      { name: 'Navy / White Piping', hex: '#0F2547' },
+    ],
+    sizes: ['30', '32', '34', '36', '38', '40', '42', '44'],
+    customizable: true,
+    featuredOrder: 23,
+  },
+  {
+    id: 'corp-pleated-housekeeping-dress',
+    sku: 'TA-CRP-003',
+    name: 'Pleated Hospitality & Clinic Tunic Dress',
+    category: 'corporate',
+    categoryLabel: 'Corporate & Scrubs',
+    styleTag: 'Tunics',
     price: 380,
     bulkPrice: 325,
     bulkMinQty: 15,
@@ -483,10 +816,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Crisp, polished work dress featuring an easy-on front zipper, open revere collar, deep utility pockets, and classic pleated skirt hem. Engineered for all-day comfort in hospitality and care environments.',
     fabric: 'Durable Poly-Cotton Poplin · Easy Iron',
-    images: [
-      '/assets/catalog/corp-pleated-white.jpg',
-      '/assets/catalog/corp-tunic-navy.jpg',
-    ],
+    images: ['/assets/catalog/corp-pleated-white.jpg'],
     colors: [
       { name: 'Crisp White', hex: '#F4F4F5' },
       { name: 'Navy / White Trim', hex: '#0F2547' },
@@ -498,28 +828,51 @@ export const PRODUCTS: Product[] = [
   {
     id: 'corp-custom-hoodies',
     sku: 'TA-CRP-004',
-    name: 'Custom Embroidered Institutional Hoodies & Puffers',
+    name: 'Custom Embroidered Institutional Hoodies',
     category: 'corporate',
     categoryLabel: 'Corporate & Scrubs',
+    styleTag: 'Outerwear',
     price: 450,
     bulkPrice: 380,
     bulkMinQty: 20,
-    shortDesc: 'Heavyweight brushed fleece hoodies and quilted winter puffers with custom branding.',
+    shortDesc: 'Heavyweight 320gsm brushed fleece hoodies with high-density crest embroidery.',
     description:
-      'Ideal for matric jackets, staff winter kits, university societies, and corporate events. Choose our 320gsm cotton-fleece pullover hoodie or insulated water-resistant puffer jacket with high-density chest embroidery.',
-    fabric: '320gsm Brushed Fleece / Quilted Ripstop Shell',
-    images: [
-      '/assets/catalog/custom-hoodies-duo.jpg',
-      '/assets/catalog/custom-puffer-jackets.jpg',
-    ],
+      'Ideal for matric jackets, university societies, staff winter kits, and corporate retreats. Heavyweight cotton-rich fleece with double-lined hood and kangaroo pocket.',
+    fabric: '320gsm Brushed Cotton-Poly Fleece',
+    images: ['/assets/catalog/custom-hoodies-duo.jpg'],
     colors: [
       { name: 'Royal Navy', hex: '#0F2547' },
       { name: 'Optic White', hex: '#F4F4F5' },
-      { name: 'Black / Crimson', hex: '#18181B' },
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'],
     customizable: true,
     featuredOrder: 16,
+  },
+  {
+    id: 'corp-winter-puffer-jacket',
+    sku: 'TA-CRP-006',
+    name: 'Quilted Institutional Winter Puffer Jacket',
+    category: 'corporate',
+    categoryLabel: 'Corporate & Scrubs',
+    styleTag: 'Outerwear',
+    price: 590,
+    bulkPrice: 510,
+    bulkMinQty: 15,
+    tag: 'Winter Release',
+    shortDesc: 'Insulated water-resistant quilted puffer jacket with contrast lining.',
+    description:
+      'Warm, lightweight baffled puffer jacket built for corporate fleets, school staff, and winter commutes. Features zippered handwarmer pockets and clean left-chest branding zone.',
+    fabric: 'Water-Resistant Ripstop Nylon · Poly-Fill Insulation',
+    images: ['/assets/catalog/custom-puffer-jackets.jpg'],
+    colors: [
+      { name: 'Black / Red Lining', hex: '#18181B' },
+      { name: 'Maroon', hex: '#7F1D1D' },
+      { name: 'Royal Blue', hex: '#2563EB' },
+      { name: 'Navy / Orange', hex: '#0F2547' },
+    ],
+    sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'],
+    customizable: true,
+    featuredOrder: 26,
   },
   {
     id: 'work-hivis-twotone-jacket',
@@ -527,28 +880,75 @@ export const PRODUCTS: Product[] = [
     name: 'Two-Tone Hi-Vis Reflective Work Jacket',
     category: 'workwear',
     categoryLabel: 'Hi-Vis & Workwear',
+    styleTag: 'Jackets',
     price: 265,
     bulkPrice: 235,
     bulkMinQty: 20,
-    tag: 'Site Ready',
+    tag: 'Factory Price',
     shortDesc: 'High-visibility reflective safety jacket in Orange/Navy or Lime/Navy.',
     description:
       'Direct-from-factory pricing starting at R265. Heavyweight two-tone work jacket with 50mm silver reflective tape across chest, shoulders, and sleeves, storm-flap zip front, and dual chest tool pockets.',
     fabric: '270gsm D59 / J54 Poly-Cotton Twill · 50mm Reflective Tape',
     images: [
       '/assets/catalog/workwear-hivis-jackets.jpg',
-      '/assets/catalog/workwear-orange-parka.jpg',
       '/assets/catalog/workwear-lime-jacket.jpg',
-      '/assets/catalog/workwear-red-navy-shirt.jpg',
     ],
     colors: [
       { name: 'Fluoro Orange / Navy', hex: '#F97316' },
       { name: 'Fluoro Lime / Navy', hex: '#A3E635' },
-      { name: 'Signal Red / Navy', hex: '#DC2626' },
     ],
     sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
     customizable: true,
     featuredOrder: 17,
+  },
+  {
+    id: 'work-insulated-parka',
+    sku: 'TA-WRK-003',
+    name: 'Heavy-Duty Insulated Reflective Parka',
+    category: 'workwear',
+    categoryLabel: 'Hi-Vis & Workwear',
+    styleTag: 'Jackets',
+    price: 495,
+    bulkPrice: 430,
+    bulkMinQty: 15,
+    shortDesc: 'Weatherproof padded hi-vis winter safety parka with 50mm reflective striping.',
+    description:
+      'Built for cold-storage, roadworks, security, and night-shift crews. Features padded quilted lining, concealable storm hood, lower cargo pockets, and high-visibility upper torso panel.',
+    fabric: '300D Oxford PU-Coated Shell · Thermal Padding',
+    images: [
+      '/assets/catalog/workwear-orange-parka.jpg',
+      '/assets/catalog/workwear-lime-jacket.jpg',
+    ],
+    colors: [
+      { name: 'Safety Orange / Navy', hex: '#F97316' },
+      { name: 'Fluoro Lime / Navy', hex: '#A3E635' },
+    ],
+    sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
+    customizable: true,
+    featuredOrder: 27,
+  },
+  {
+    id: 'work-reflective-shirt',
+    sku: 'TA-WRK-004',
+    name: 'Two-Tone Reflective Industrial Work Shirt',
+    category: 'workwear',
+    categoryLabel: 'Hi-Vis & Workwear',
+    styleTag: 'Shirts',
+    price: 240,
+    bulkPrice: 205,
+    bulkMinQty: 20,
+    shortDesc: 'Short-sleeve two-tone button work shirt with 50mm torso & sleeve tape.',
+    description:
+      'Lightweight, breathable summer work shirt with two buttoned chest pockets, pen division, and 360-degree reflective safety banding for warehouse, logistics, and engineering teams.',
+    fabric: '190gsm Breathable Cotton-Poly Drill',
+    images: ['/assets/catalog/workwear-red-navy-shirt.jpg'],
+    colors: [
+      { name: 'Signal Red / Navy', hex: '#DC2626' },
+      { name: 'Royal / Navy', hex: '#1D4ED8' },
+    ],
+    sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'],
+    customizable: true,
+    featuredOrder: 28,
   },
   {
     id: 'work-reflective-conti-suit',
@@ -556,6 +956,7 @@ export const PRODUCTS: Product[] = [
     name: '2-Piece Reflective Industrial Conti Suit',
     category: 'workwear',
     categoryLabel: 'Hi-Vis & Workwear',
+    styleTag: 'Conti Suits',
     price: 440,
     bulkPrice: 385,
     bulkMinQty: 20,
@@ -563,11 +964,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Built for construction, mining, logistics, and municipal maintenance teams across South Africa. Triple-stitched stress seams, concealed brass zip, mitred breast pockets, and high-visibility arm and leg reflective strips.',
     fabric: '240gsm Royal/J54 Workwear Cotton-Poly Drill',
-    images: [
-      '/assets/catalog/workwear-conti-suits.jpg',
-      '/assets/catalog/workwear-red-navy-shirt.jpg',
-      '/assets/catalog/workwear-hivis-jackets.jpg',
-    ],
+    images: ['/assets/catalog/workwear-conti-suits.jpg'],
     colors: [
       { name: 'Navy', hex: '#0F2547' },
       { name: 'Royal Blue', hex: '#1D4ED8' },
@@ -584,6 +981,7 @@ export const PRODUCTS: Product[] = [
     name: 'Tailored Clergy Cassock & Cincture Sash',
     category: 'church',
     categoryLabel: 'Church & Faith',
+    styleTag: 'Cassocks',
     price: 1150,
     bulkPrice: 980,
     bulkMinQty: 10,
@@ -592,10 +990,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Custom-tailored liturgical cassock featuring contrast magenta or gold button placket, structured standing collar, shoulder capelet, and matching wide fringed cincture sash. Ideal for clergy, elders, and choir leadership.',
     fabric: 'Heavyweight Tropical Wool-Blend Gabardine',
-    images: [
-      '/assets/catalog/church-cassock-magenta.jpg',
-      '/assets/catalog/church-guild-dresses.jpg',
-    ],
+    images: ['/assets/catalog/church-cassock-magenta.jpg'],
     colors: [
       { name: 'Black / Magenta', hex: '#A21CAF' },
       { name: 'Black / Royal Gold', hex: '#C59B27' },
@@ -611,6 +1006,7 @@ export const PRODUCTS: Product[] = [
     name: "Women's Guild & Choir Uniform Dress",
     category: 'church',
     categoryLabel: 'Church & Faith',
+    styleTag: 'Guild Dresses',
     price: 490,
     bulkPrice: 420,
     bulkMinQty: 15,
@@ -618,10 +1014,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Designed with dignity and comfort for church mothers, women’s guilds, and choir ensembles across South Africa. Tailored silhouette with crisp white collar and cuff contrast and coordinated headwrap fabric.',
     fabric: 'Breathable Matte Crepe / Poly-Trevira',
-    images: [
-      '/assets/catalog/church-guild-dresses.jpg',
-      '/assets/catalog/church-cassock-magenta.jpg',
-    ],
+    images: ['/assets/catalog/church-guild-dresses.jpg'],
     colors: [
       { name: 'Navy / White Collar', hex: '#0F2547' },
       { name: 'Pure White', hex: '#F8FAFC' },

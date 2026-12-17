@@ -1,8 +1,7 @@
 import { CheckCircle2, ChevronLeft, ChevronRight, Lock, MapPin, MessageCircle, Printer, ShoppingBag, Truck } from 'lucide-react';
 import { useState } from 'react';
 import { getEffectiveUnitPrice } from '../components/CartDrawer';
-import { PageRoute } from '../components/Navbar';
-import { CartItem, CheckoutFormData, ConfirmedOrder } from '../types';
+import { CartItem, CheckoutFormData, ConfirmedOrder, PageRoute } from '../types';
 import { buildWhatsAppUrl, COMPANY_EMAIL, formatZAR, WHATSAPP_NUMBER_DISPLAY } from '../utils/format';
 
 interface CheckoutPageProps {

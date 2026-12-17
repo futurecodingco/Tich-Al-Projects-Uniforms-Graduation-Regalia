@@ -1,5 +1,5 @@
 import { ArrowRight, ChevronRight, MessageCircle } from 'lucide-react';
-import { PageRoute } from '../components/Navbar';
+import { PageRoute } from '../types';
 import { buildWhatsAppUrl, COMPANY_REG, WHATSAPP_NUMBER_DISPLAY } from '../utils/format';
 
 interface AboutPageProps {
