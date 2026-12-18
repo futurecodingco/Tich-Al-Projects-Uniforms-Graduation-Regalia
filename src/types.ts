@@ -1,6 +1,7 @@
 export type CategoryId =
   | 'all'
   | 'summer'
+  | 'winter'
   | 'preschool'
   | 'graduation'
   | 'school'
@@ -44,7 +45,12 @@ export interface CartItem {
   embroideryNote?: string;
 }
 
-export type DeliveryMethod = 'courier' | 'collection';
+export type DeliveryMethod =
+  | 'courier'
+  | 'paxi_standard'
+  | 'paxi_express'
+  | 'collection'
+  | 'sadc_export';
 export type PaymentMethod = 'eft' | 'collection_pay' | 'proforma_invoice';
 
 export interface CheckoutFormData {
@@ -53,6 +59,9 @@ export interface CheckoutFormData {
   phone: string;
   email: string;
   deliveryMethod: DeliveryMethod;
+  exportCountry?: 'Zimbabwe' | 'Namibia' | 'Botswana';
+  paxiStoreName?: string;
+  paxiPointCode?: string;
   address: string;
   suburb: string;
   city: string;

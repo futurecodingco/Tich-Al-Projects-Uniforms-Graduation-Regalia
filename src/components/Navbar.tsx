@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Heart,
@@ -29,22 +30,32 @@ interface NavbarProps {
 
 const ANNOUNCEMENTS = [
   {
-    text: 'Spend R 3,500 or more to unlock FREE SA DELIVERY!',
+    text: 'PAXI PEP Store Delivery (From R60) · FREE SA Delivery Over R3,500!',
     cta: 'Shop Now',
     route: { page: 'shop', category: 'all' } as PageRoute,
   },
   {
-    text: 'Graduation Regalia: Degree R1,200 · Diploma R1,000 · Hire R300',
-    cta: 'Shop Regalia',
-    route: { page: 'shop', category: 'graduation' } as PageRoute,
+    text: 'NEW Winter Wear Tracksuits: 2PC R330 · 4PC + Beanie & Scarf R400 (Incl. Logo & Polar Fleece)',
+    cta: 'Shop Tracksuits',
+    route: { page: 'shop', category: 'winter' } as PageRoute,
   },
   {
-    text: `Bulk School & ECD Embroidery Direct From JHB CBD · ${WHATSAPP_NUMBER_DISPLAY}`,
-    cta: 'Bulk Quote',
+    text: 'Summer Wear: 2PC Short / Girls Skort R280 · 3PC + Hat R330 (Incl. Logo)',
+    cta: 'Shop Summer',
+    route: { page: 'shop', category: 'summer' } as PageRoute,
+  },
+  {
+    text: 'Pre-School Mattresses (R120 & R150) + Plastic Tables & Chairs Now Live',
+    cta: 'View Catalog',
+    route: { page: 'shop', category: 'preschool' } as PageRoute,
+  },
+  {
+    text: `We Supply Zimbabwe, Namibia & Botswana (At Client's Cost) · ${WHATSAPP_NUMBER_DISPLAY}`,
+    cta: 'Export Quote',
     route: { page: 'bulk' } as PageRoute,
   },
   {
-    text: 'NEW: Flip Through Our Interactive 2026 Lookbook Magazine',
+    text: 'Flip Through Our Interactive 2026 Lookbook Magazine',
     cta: 'Open Magazine',
     route: { page: 'magazine' } as PageRoute,
   },
@@ -76,6 +87,8 @@ export function Navbar({
   const [openMenuCat, setOpenMenuCat] = useState<Exclude<CategoryId, 'all'> | null>(null);
   const [searchFocused, setSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [expandedMobileCat, setExpandedMobileCat] = useState<Exclude<CategoryId, 'all'> | null>('summer');
   const closeTimerRef = useRef<number | null>(null);
 
   const activeCategory: CategoryId | null =
@@ -243,7 +256,7 @@ export function Navbar({
                 onFocus={() => setSearchFocused(true)}
                 onBlur={() => window.setTimeout(() => setSearchFocused(false), 180)}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search uniforms, gowns, blazers, scrubs..."
+                placeholder="Search tracksuits, summer wear, mattresses, gowns..."
                 aria-label="Search store catalog"
                 className="w-full bg-transparent text-xs text-[#0A0A0A] placeholder:text-zinc-400 focus:outline-none"
               />
@@ -296,8 +309,20 @@ export function Navbar({
             )}
           </div>
 
-          {/* Right Utility Icons: Orders, Wishlist, Bag */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {/* Right Utility Icons: Mobile Search, Orders, Wishlist, Bag */}
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileSearchOpen((s) => !s);
+                setMobileMenuOpen(false);
+              }}
+              aria-label="Search catalog"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-zinc-700 hover:bg-zinc-100 md:hidden cursor-pointer"
+            >
+              {mobileSearchOpen ? <X className="h-4.5 w-4.5" /> : <Search className="h-4.5 w-4.5" />}
+            </button>
+
             <button
               type="button"
               onClick={() => onNavigate({ page: 'orders' })}
@@ -313,11 +338,11 @@ export function Navbar({
               onClick={onOpenWishlist}
               title="Saved Items"
               aria-label={`Saved Items (${wishlistCount})`}
-              className="relative flex h-10 w-10 items-center justify-center rounded-full text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-[#0A0A0A] cursor-pointer"
+              className="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-[#0A0A0A] cursor-pointer"
             >
               <Heart className="h-4.5 w-4.5" />
               {wishlistCount > 0 && (
-                <span className="absolute right-1 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0F2547] px-1 text-[10px] font-bold text-white tabular-nums">
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0F2547] px-1 text-[10px] font-bold text-white tabular-nums">
                   {wishlistCount}
                 </span>
               )}
@@ -326,11 +351,110 @@ export function Navbar({
             <button
               type="button"
               onClick={onOpenCart}
-              className="flex items-center gap-2 bg-[#0A0A0A] px-3.5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#0F2547] whitespace-nowrap shrink-0 cursor-pointer"
+              className="flex items-center gap-2 bg-[#0A0A0A] px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#0F2547] whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ShoppingBag className="h-4 w-4" />
               <span className="hidden sm:inline">Bag</span>
               <span className="tabular-nums font-mono text-[11px]">({cartCount})</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Quick Search Bar (Expandable on tap) */}
+        {mobileSearchOpen && (
+          <div className="border-t border-zinc-100 bg-zinc-50 px-4 py-2.5 md:hidden">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setMobileSearchOpen(false);
+                onNavigate({ page: 'shop', category: 'all' });
+              }}
+              className="flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-3.5 py-2"
+            >
+              <Search className="h-4 w-4 text-zinc-400 shrink-0" />
+              <input
+                type="text"
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Search tracksuits, summer wear, mattresses..."
+                className="w-full bg-transparent text-xs focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange('')}
+                  className="text-[11px] font-semibold text-zinc-500 cursor-pointer"
+                >
+                  Clear
+                </button>
+              )}
+            </form>
+            {liveSearchResults.length > 0 && (
+              <ul className="mt-2 divide-y divide-zinc-200 border border-zinc-200 bg-white">
+                {liveSearchResults.map((p) => (
+                  <li key={p.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileSearchOpen(false);
+                        onNavigate({ page: 'product', productId: p.id });
+                      }}
+                      className="flex w-full items-center gap-3 px-3 py-2 text-left cursor-pointer"
+                    >
+                      <img
+                        src={p.images[0]}
+                        alt={p.name}
+                        referrerPolicy="no-referrer"
+                        className="h-10 w-8 shrink-0 object-cover bg-zinc-100"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-xs font-semibold text-[#0A0A0A]">{p.name}</p>
+                        <p className="text-[10px] text-zinc-500">{p.categoryLabel}</p>
+                      </div>
+                      <span className="text-xs font-bold tabular-nums">{formatZAR(p.price)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
+        {/* Mobile Horizontal Category Quick-Scroller (< lg) */}
+        <div className="border-t border-zinc-100 bg-white lg:hidden">
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto px-3 py-2">
+            {CATEGORIES.map((cat) => {
+              const isActivePage = activeCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    onNavigate({ page: 'shop', category: cat.id });
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`rounded-full px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    isActivePage
+                      ? 'bg-[#0A0A0A] text-white'
+                      : 'border border-zinc-200 bg-zinc-50 text-zinc-700'
+                  }`}
+                >
+                  {cat.shortLabel}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'magazine' })}
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold whitespace-nowrap shrink-0 cursor-pointer ${
+                route.page === 'magazine'
+                  ? 'bg-[#0F2547] text-white'
+                  : 'border border-[#0F2547]/30 bg-[#0F2547]/5 text-[#0F2547]'
+              }`}
+            >
+              <BookOpen className="h-3 w-3" />
+              <span>2026 Magazine</span>
             </button>
           </div>
         </div>
@@ -395,30 +519,12 @@ export function Navbar({
           </div>
         </div>
 
-        {/* Mobile Search + Drawer Navigation */}
+        {/* Mobile Search + Accordion Drawer Navigation */}
         {mobileMenuOpen && (
           <nav
-            className="border-t border-zinc-200 bg-white px-4 py-4 lg:hidden space-y-3"
+            className="max-h-[75vh] overflow-y-auto border-t border-zinc-200 bg-white px-4 py-4 lg:hidden space-y-4"
             aria-label="Mobile navigation"
           >
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                onNavigate({ page: 'shop', category: 'all' });
-                setMobileMenuOpen(false);
-              }}
-              className="flex items-center gap-2 rounded-full border border-zinc-300 bg-zinc-50 px-3.5 py-2"
-            >
-              <Search className="h-4 w-4 text-zinc-400" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search uniforms, gowns, scrubs..."
-                className="w-full bg-transparent text-xs focus:outline-none"
-              />
-            </form>
-
             <div className="grid grid-cols-2 gap-1.5">
               {TOP_LINKS.map((item) => (
                 <button
@@ -428,7 +534,7 @@ export function Navbar({
                     onNavigate(item.route);
                     setMobileMenuOpen(false);
                   }}
-                  className={`px-3 py-2 text-left text-xs font-bold uppercase tracking-wider cursor-pointer ${
+                  className={`px-3 py-2.5 text-left text-xs font-bold uppercase tracking-wider cursor-pointer ${
                     route.page === item.matchPage
                       ? 'bg-zinc-100 text-[#0A0A0A]'
                       : 'text-zinc-600'
@@ -443,31 +549,87 @@ export function Navbar({
                   onNavigate({ page: 'orders' });
                   setMobileMenuOpen(false);
                 }}
-                className="px-3 py-2 text-left text-xs font-bold uppercase tracking-wider text-zinc-600 cursor-pointer"
+                className="px-3 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-zinc-600 cursor-pointer"
               >
                 My Orders
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenSizeGuide();
+                  setMobileMenuOpen(false);
+                }}
+                className="px-3 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-[#0F2547] cursor-pointer"
+              >
+                SA Size Guide
+              </button>
             </div>
 
-            <div className="border-t border-zinc-100 pt-3">
-              <p className="px-3 text-[10px] font-bold uppercase tracking-widest text-zinc-400">
-                Categories
+            <div className="border-t border-zinc-200 pt-3 space-y-1">
+              <p className="px-1 pb-1 text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+                Shop Departments &amp; Sub-Collections
               </p>
-              <div className="mt-2 flex flex-wrap gap-1.5 px-1">
-                {CATEGORIES.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => {
-                      onNavigate({ page: 'shop', category: cat.id });
-                      setMobileMenuOpen(false);
-                    }}
-                    className="border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 cursor-pointer"
-                  >
-                    {cat.shortLabel}
-                  </button>
-                ))}
-              </div>
+              {CATEGORIES.filter((c): c is { id: Exclude<CategoryId, 'all'>; label: string; shortLabel: string; description: string } => c.id !== 'all').map((cat) => {
+                const menu = MEGA_MENUS[cat.id];
+                const isExpanded = expandedMobileCat === cat.id;
+                return (
+                  <div key={cat.id} className="border-b border-zinc-100">
+                    <button
+                      type="button"
+                      onClick={() => setExpandedMobileCat(isExpanded ? null : cat.id)}
+                      className="flex w-full items-center justify-between py-2.5 px-1 text-left text-xs font-bold text-[#0A0A0A] cursor-pointer"
+                    >
+                      <span>{cat.shortLabel}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 text-zinc-400 transition-transform ${
+                          isExpanded ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isExpanded && (
+                      <div className="pb-3 pl-2 space-y-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onNavigate({ page: 'shop', category: cat.id });
+                            setMobileMenuOpen(false);
+                          }}
+                          className="block text-xs font-bold text-[#0F2547] underline cursor-pointer"
+                        >
+                          Shop All {cat.shortLabel} →
+                        </button>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {menu.columns
+                            .flatMap((col) => col.links)
+                            .filter((l) => !l.action)
+                            .slice(0, 8)
+                            .map((link) => (
+                              <button
+                                key={link.label}
+                                type="button"
+                                onClick={() => {
+                                  onNavigate({
+                                    page: 'shop',
+                                    category: link.category,
+                                    style: link.style,
+                                  });
+                                  setMobileMenuOpen(false);
+                                }}
+                                className="truncate py-1 text-left text-[11px] text-zinc-600 hover:text-[#0A0A0A] cursor-pointer"
+                              >
+                                {link.label}
+                              </button>
+                            ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="border border-zinc-200 bg-zinc-50 p-3 text-[11px] text-zinc-600">
+              <strong className="text-[#0A0A0A]">PAXI PEP Store (R60)</strong> · SA Courier · Free Over R3,500 · Zimbabwe, Namibia &amp; Botswana (Client&apos;s Cost)
             </div>
           </nav>
         )}

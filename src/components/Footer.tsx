@@ -5,6 +5,9 @@ import {
   buildWhatsAppUrl,
   COMPANY_EMAIL,
   COMPANY_REG,
+  SOCIAL_FACEBOOK_URL,
+  SOCIAL_INSTAGRAM_URL,
+  SOCIAL_TIKTOK_URL,
   WHATSAPP_NUMBER_DISPLAY,
 } from '../utils/format';
 
@@ -35,7 +38,7 @@ export function Footer({ onNavigate, onOpenSizeGuide }: FooterProps) {
               </div>
             </div>
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-zinc-400">
-              Registered South African uniform &amp; graduation regalia manufacturer (Reg. {COMPANY_REG}). Committed to professionalism, quality workmanship, and nationwide delivery.
+              Registered South African uniform &amp; graduation regalia manufacturer (Reg. {COMPANY_REG}). Nationwide PAXI &amp; courier delivery across SA, plus export supply to Zimbabwe, Namibia &amp; Botswana (at client&apos;s cost).
             </p>
           </div>
 
@@ -47,7 +50,8 @@ export function Footer({ onNavigate, onOpenSizeGuide }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-xs text-zinc-400">
               {[
                 { cat: 'summer' as const, label: 'Summer Wear Uniforms' },
-                { cat: 'preschool' as const, label: 'Pre-School Furniture & Kits' },
+                { cat: 'winter' as const, label: 'Winter Wear (Tracksuits)' },
+                { cat: 'preschool' as const, label: 'Pre-School Mattresses & Furniture' },
                 { cat: 'graduation' as const, label: 'Graduation Regalia' },
                 { cat: 'school' as const, label: 'School Blazers & Knitwear' },
                 { cat: 'ecd' as const, label: 'ECD & Pre-School Sets' },
@@ -157,7 +161,7 @@ export function Footer({ onNavigate, onOpenSizeGuide }: FooterProps) {
             <ul className="mt-4 space-y-3 text-xs text-zinc-400">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E5C158]" />
-                <span>President Street, Johannesburg CBD, Gauteng · Nationwide SA Delivery</span>
+                <span>President Street, JHB CBD · PAXI PEP, SA Courier &amp; Zim/Nam/Botswana (Client&apos;s Cost)</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#E5C158]" />
@@ -175,6 +179,32 @@ export function Footer({ onNavigate, onOpenSizeGuide }: FooterProps) {
                   className="transition-colors hover:text-white"
                 >
                   {COMPANY_EMAIL}
+                </a>
+              </li>
+              <li className="pt-1 flex flex-wrap gap-3 text-xs text-zinc-300">
+                <a
+                  href={SOCIAL_FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-[#E5C158]"
+                >
+                  Facebook
+                </a>
+                <a
+                  href={SOCIAL_INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-[#E5C158]"
+                >
+                  Instagram (@TICHALPROJECTS)
+                </a>
+                <a
+                  href={SOCIAL_TIKTOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-[#E5C158]"
+                >
+                  TikTok (@tich..al.projects)
                 </a>
               </li>
               <li className="pt-1">
@@ -196,7 +226,7 @@ export function Footer({ onNavigate, onOpenSizeGuide }: FooterProps) {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-zinc-800 pt-6 text-[11px] text-zinc-500 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} Tich &amp; Al Projects (Pty) Ltd · Reg. {COMPANY_REG} · Facebook: Tich &amp; Al Graduation Regalia
+            © {new Date().getFullYear()} Tich &amp; Al Projects (Pty) Ltd · Reg. {COMPANY_REG} · Supplying South Africa, Zimbabwe, Namibia &amp; Botswana
           </p>
           <p>Crafting Excellence. Dressing Success.</p>
         </div>

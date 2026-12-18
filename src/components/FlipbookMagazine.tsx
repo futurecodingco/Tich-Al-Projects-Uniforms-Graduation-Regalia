@@ -32,8 +32,8 @@ interface DragState {
   moved: boolean;
 }
 
-const TOTAL_PAGES = CATALOGUE_PAGES.length; // 16
-const TOTAL_SHEETS = TOTAL_PAGES / 2; // 8
+const TOTAL_PAGES = CATALOGUE_PAGES.length;
+const TOTAL_SHEETS = TOTAL_PAGES / 2;
 
 function playPaperFlipSound() {
   try {
@@ -721,10 +721,14 @@ export function FlipbookMagazine({
       </div>
 
       {/* === MOBILE / TABLET SINGLE-PAGE 3D READER (< lg) === */}
-      <div className="flex lg:hidden flex-1 flex-col items-center justify-center px-3 py-5">
+      <div className="flex lg:hidden flex-1 flex-col items-center justify-center px-3 py-4">
+        <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+          Swipe Left or Right to Flip Pages
+        </p>
+
         <div
-          className="relative w-full max-w-[430px]"
-          style={{ aspectRatio: '3 / 4.25', perspective: '1600px' }}
+          className="relative w-full max-w-[440px] touch-pan-y"
+          style={{ aspectRatio: '3 / 4.65', minHeight: '490px', perspective: '1600px' }}
           onPointerDown={(e) => {
             mobileSwipeStartX.current = e.clientX;
           }}
@@ -732,8 +736,8 @@ export function FlipbookMagazine({
             if (mobileSwipeStartX.current === null) return;
             const dx = e.clientX - mobileSwipeStartX.current;
             mobileSwipeStartX.current = null;
-            if (dx < -45) goMobilePage(1);
-            else if (dx > 45) goMobilePage(-1);
+            if (dx < -40) goMobilePage(1);
+            else if (dx > 40) goMobilePage(-1);
           }}
         >
           <div
@@ -758,18 +762,18 @@ export function FlipbookMagazine({
           </div>
         </div>
 
-        <div className="mt-4 flex w-full max-w-[430px] items-center justify-between gap-3">
+        <div className="mt-4 flex w-full max-w-[440px] items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => goMobilePage(-1)}
             disabled={mobilePageIdx === 0}
-            className="inline-flex items-center gap-1 border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white disabled:opacity-30 cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-1 border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white disabled:opacity-30 cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
             <span>Prev</span>
           </button>
 
-          <span className="font-mono text-xs text-zinc-300 tabular-nums">
+          <span className="font-mono text-xs font-semibold text-zinc-200 tabular-nums">
             Page {String(mobilePageIdx + 1).padStart(2, '0')} / {TOTAL_PAGES}
           </span>
 
@@ -777,7 +781,7 @@ export function FlipbookMagazine({
             type="button"
             onClick={() => goMobilePage(1)}
             disabled={mobilePageIdx === TOTAL_PAGES - 1}
-            className="inline-flex items-center gap-1 bg-[#E5C158] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] disabled:opacity-30 cursor-pointer"
+            className="inline-flex min-h-[40px] items-center gap-1 bg-[#E5C158] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0A0A0A] disabled:opacity-30 cursor-pointer"
           >
             <span>Next</span>
             <ChevronRight className="h-4 w-4" />
@@ -814,7 +818,7 @@ export function FlipbookMagazine({
           </div>
 
           {/* Interactive Spread Thumbnail Dots */}
-          <div className="flex items-center justify-center gap-1.5 overflow-x-auto py-0.5">
+          <div className="no-scrollbar flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto py-0.5">
             {Array.from({ length: TOTAL_SHEETS + 1 }, (_, sheet) => ({
               sheet,
               label:

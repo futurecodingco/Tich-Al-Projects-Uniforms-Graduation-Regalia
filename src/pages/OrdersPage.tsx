@@ -1,7 +1,7 @@
 import { ChevronRight, MessageCircle, PackageCheck, Printer } from 'lucide-react';
 import { getEffectiveUnitPrice } from '../components/CartDrawer';
 import { ConfirmedOrder, PageRoute } from '../types';
-import { buildWhatsAppUrl, formatZAR, WHATSAPP_NUMBER_DISPLAY } from '../utils/format';
+import { buildWhatsAppUrl, formatDeliverySummary, formatZAR, WHATSAPP_NUMBER_DISPLAY } from '../utils/format';
 
 interface OrdersPageProps {
   orders: ConfirmedOrder[];
@@ -64,8 +64,11 @@ export function OrdersPage({ orders, onNavigate }: OrdersPageProps) {
                   <p className="mt-0.5 text-xs text-zinc-500">
                     Placed {order.createdAt} · {order.customer.fullName}
                   </p>
+                  <p className="mt-1 text-xs font-medium text-zinc-700">
+                    Delivery: {formatDeliverySummary(order.customer)}
+                  </p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <span className="text-base font-bold text-[#0A0A0A] tabular-nums">
                     {formatZAR(order.total)}
                   </span>

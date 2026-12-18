@@ -50,7 +50,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             Tich &amp; Al Projects (Pty) Ltd
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
-            Tich &amp; Al Projects (Pty) Ltd is a registered South African company specialising in the supply of high-quality uniforms and graduation regalia. Based on President Street in the Johannesburg Central Business District (JHB CBD), we operate nationally to deliver tailored uniform solutions for institutions of all sizes.
+            Tich &amp; Al Projects (Pty) Ltd is a registered South African company specialising in the manufacture and supply of school uniforms, Summer &amp; Winter Tracksuit wear, Pre-School mattresses &amp; classroom furniture, and graduation regalia. Based on President Street in the Johannesburg Central Business District (JHB CBD), we deliver across all nine South African provinces and also supply Zimbabwe, Namibia &amp; Botswana (at the client&apos;s cost).
           </p>
           <p className="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base">
             Our approach is simple: understand the client&apos;s requirements, provide a practical solution, maintain quality, and deliver professionally.
@@ -104,7 +104,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             Vision Statement
           </p>
           <p className="mt-3 text-sm leading-relaxed text-zinc-700 sm:text-base">
-            To be a leading and trusted supplier of uniforms and graduation regalia in South Africa, recognised for quality, reliability, and excellence in service delivery.
+            To be a leading and trusted supplier of uniforms, Pre-School essentials, and graduation regalia across South Africa, Zimbabwe, Namibia &amp; Botswana, recognised for quality, reliability, and excellence in service delivery.
           </p>
         </div>
 
@@ -113,7 +113,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             Mission Statement
           </p>
           <p className="mt-3 text-sm leading-relaxed text-zinc-700 sm:text-base">
-            To provide affordable, high-quality, and professional uniform and graduation regalia solutions that meet the needs of institutions across South Africa, while building long-term relationships through integrity, efficiency, and customer satisfaction.
+            To provide affordable, high-quality, and professional uniform, Pre-School furniture, and graduation regalia solutions that meet the needs of institutions across South Africa and neighbouring SADC markets (export freight at client&apos;s cost), while building long-term relationships through integrity, efficiency, and customer satisfaction.
           </p>
         </div>
       </div>

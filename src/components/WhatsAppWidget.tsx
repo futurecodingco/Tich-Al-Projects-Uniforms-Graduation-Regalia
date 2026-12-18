@@ -38,9 +38,9 @@ export function WhatsAppWidget({
   );
 
   return (
-    <div className="fixed bottom-5 right-5 z-40">
+    <div className="fixed bottom-20 right-3.5 z-50 lg:bottom-5 lg:right-5">
       {isOpen && (
-        <div className="mb-3 w-[330px] sm:w-[360px] border border-zinc-200 bg-white shadow-2xl">
+        <div className="mb-3 w-[calc(100vw-28px)] max-w-[360px] border border-zinc-200 bg-white shadow-2xl">
           {/* Header */}
           <div className="flex items-center justify-between bg-[#075E54] px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
@@ -125,12 +125,12 @@ export function WhatsAppWidget({
         </div>
       )}
 
-      {/* Launcher Button */}
+      {/* Launcher Button (Desktop/Tablet floating pill; mobile uses MobileBottomNav WhatsApp action) */}
       <button
         type="button"
         onClick={() => setOpen(!isOpen)}
         aria-label="Speak with us on WhatsApp"
-        className="inline-flex items-center gap-2.5 bg-[#075E54] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-xl transition-transform hover:scale-[1.02] hover:bg-[#064e46] cursor-pointer"
+        className="hidden lg:inline-flex items-center gap-2.5 bg-[#075E54] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-xl transition-transform hover:scale-[1.02] hover:bg-[#064e46] cursor-pointer"
       >
         <MessageCircle className="h-4.5 w-4.5 text-[#25D366]" />
         <span className="whitespace-nowrap">Chat on WhatsApp</span>

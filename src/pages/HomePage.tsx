@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BookOpen, MessageCircle } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, MapPin, MessageCircle, Package, Truck } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { PRODUCTS } from '../data/products';
 import { CategoryId, PageRoute, Product } from '../types';
@@ -21,37 +21,44 @@ const CATEGORY_SHOWCASE: {
   {
     id: 'summer',
     title: 'Summer Wear Uniforms',
-    startingPrice: 240,
+    startingPrice: 280,
     image: '/assets/catalog/summer-navy-orange-skort.jpg',
-    subtitle: 'Polo, Skort, Shorts & Sun-Hat Sets',
+    subtitle: '2PC Short / Girls Skort (R280) · 3PC + Hat (R330)',
+  },
+  {
+    id: 'winter',
+    title: 'Winter Wear (Tracksuits)',
+    startingPrice: 330,
+    image: '/assets/catalog/winter-4pc-navy-red.jpg',
+    subtitle: '2PC Fleece Tracksuit (R330) · 4PC + Beanie & Scarf (R400)',
   },
   {
     id: 'preschool',
     title: 'Pre-School Catalog',
-    startingPrice: 185,
-    image: '/assets/catalog/preschool-activity-table.jpg',
-    subtitle: 'Mattresses, Tables, Chairs & Cots',
+    startingPrice: 120,
+    image: '/assets/catalog/preschool-mattress-stack.jpg',
+    subtitle: 'PVC Mattresses (R120/R150), Tables & Chairs',
   },
   {
     id: 'graduation',
     title: 'Graduation Regalia',
-    startingPrice: 180,
-    image: '/assets/catalog/grad-gown-classic-black.jpg',
-    subtitle: 'Degree, Diploma, ECD & Hire Sets',
+    startingPrice: 380,
+    image: '/assets/catalog/grad-gown-maroon-flat.jpg',
+    subtitle: 'Degree & Junior ECD Graduation Sets',
   },
   {
     id: 'school',
     title: 'School Blazers & Knitwear',
     startingPrice: 195,
     image: '/assets/catalog/school-braided-blazer.jpg',
-    subtitle: 'Blazers, Pinafores, Jerseys & Tracksuits',
+    subtitle: 'Blazers, Pinafores & Jerseys',
   },
   {
     id: 'ecd',
     title: 'ECD & Crèche Sets',
     startingPrice: 150,
     image: '/assets/catalog/ecd-polo-kids.jpg',
-    subtitle: '2-Pc & 3-Pc Embroidered Sets',
+    subtitle: '2-Pc, 3-Pc & Tracksuit Crèche Sets',
   },
   {
     id: 'corporate',
@@ -90,21 +97,21 @@ export function HomePage({
     <div>
       {/* Section 1: Editorial Multi-Panel Hero */}
       <section className="relative w-full overflow-hidden bg-[#0A0A0A]">
-        <div className="grid min-h-[500px] lg:min-h-[560px] lg:grid-cols-12">
-          <div className="relative col-span-12 h-[300px] sm:h-[380px] lg:col-span-5 lg:h-full overflow-hidden">
+        <div className="grid min-h-[440px] sm:min-h-[500px] lg:min-h-[560px] lg:grid-cols-12">
+          <div className="relative col-span-12 h-[440px] sm:h-[480px] lg:col-span-5 lg:h-full overflow-hidden">
             <img
               src="/assets/catalog/school-prep-blazer-set.jpg"
               alt="Tailored navy and crimson school blazer ensemble by Tich & Al Projects"
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover object-top"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20 lg:bg-gradient-to-r lg:from-black/55 lg:to-black/75" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/30 lg:bg-gradient-to-r lg:from-black/55 lg:to-black/75" />
           </div>
 
           <div className="relative hidden lg:block lg:col-span-4 h-full overflow-hidden border-x border-white/10">
             <img
-              src="/assets/catalog/grad-gown-crimson.jpg"
-              alt="Tich & Al graduation gown, crimson honour sash and mortarboard cap"
+              src="/assets/catalog/grad-gown-maroon-flat.jpg"
+              alt="Tich & Al graduation gown, gold-trimmed hood and mortarboard cap"
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover object-top"
             />
@@ -124,21 +131,21 @@ export function HomePage({
 
         <div className="absolute inset-0 flex items-center justify-center px-4 sm:px-8">
           <div className="max-w-3xl text-center">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E5C158]">
-              Johannesburg CBD · Nationwide South Africa Delivery
+            <p className="mb-2.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E5C158]">
+              JHB CBD · PAXI PEP · SA Courier · Zimbabwe, Namibia &amp; Botswana
             </p>
-            <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl text-balance leading-[1.04]">
+            <h1 className="font-display text-2xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl text-balance leading-[1.06]">
               Crafting Excellence. Dressing Success.
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-200 sm:text-base">
-              Direct-from-manufacturer school uniforms, ECD sets, graduation regalia, corporate &amp; medical scrubs, church vestments, and hi-vis workwear.
+            <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-zinc-200 sm:mt-4 sm:text-base">
+              Direct-from-manufacturer Summer Wear (R280–R330), Winter Tracksuits (R330–R400), Pre-School mattresses &amp; furniture, school uniforms, and graduation regalia.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'shop', category: 'all' })}
-                className="inline-flex items-center gap-2 bg-white px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-[#0A0A0A] transition-colors hover:bg-[#E5C158] cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-white px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-[#0A0A0A] transition-colors hover:bg-[#E5C158] cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>Shop New Collection</span>
                 <ArrowRight className="h-4 w-4" />
@@ -146,7 +153,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'magazine' })}
-                className="inline-flex items-center gap-2 bg-[#E5C158] px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-[#0A0A0A] transition-colors hover:bg-white cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#E5C158] px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-[#0A0A0A] transition-colors hover:bg-white cursor-pointer whitespace-nowrap shrink-0"
               >
                 <BookOpen className="h-4 w-4" />
                 <span>Flip 2026 Magazine</span>
@@ -154,7 +161,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'bulk' })}
-                className="inline-flex items-center gap-2 border border-white/60 bg-black/45 px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white/15 cursor-pointer whitespace-nowrap shrink-0"
+                className="hidden sm:inline-flex items-center gap-2 border border-white/60 bg-black/45 px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white/15 cursor-pointer whitespace-nowrap shrink-0"
               >
                 Bulk Institutional Orders
               </button>
@@ -162,6 +169,36 @@ export function HomePage({
           </div>
         </div>
       </section>
+
+      {/* Fulfilment & Delivery Strip */}
+      <div className="border-b border-zinc-200 bg-zinc-50">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-zinc-200 px-4 text-xs sm:grid-cols-2 lg:grid-cols-4 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-10">
+          <div className="flex items-center justify-center gap-2.5 py-3 text-zinc-700">
+            <Package className="h-4 w-4 text-[#0F2547] shrink-0" />
+            <span>
+              <strong className="text-[#0A0A0A]">PAXI PEP Pickup:</strong> From R60 nationwide
+            </span>
+          </div>
+          <div className="flex items-center justify-center gap-2.5 py-3 text-zinc-700">
+            <Truck className="h-4 w-4 text-[#0F2547] shrink-0" />
+            <span>
+              <strong className="text-[#0A0A0A]">Free SA Delivery:</strong> Orders over R3,500
+            </span>
+          </div>
+          <div className="flex items-center justify-center gap-2.5 py-3 text-zinc-700">
+            <MapPin className="h-4 w-4 text-[#0F2547] shrink-0" />
+            <span>
+              <strong className="text-[#0A0A0A]">JHB CBD Collection:</strong> President Street
+            </span>
+          </div>
+          <div className="flex items-center justify-center gap-2.5 py-3 text-zinc-700">
+            <Truck className="h-4 w-4 text-[#0F2547] shrink-0" />
+            <span>
+              <strong className="text-[#0A0A0A]">Zim, Nam &amp; Botswana:</strong> Supply at client&apos;s cost
+            </span>
+          </div>
+        </div>
+      </div>
 
       {/* Section 2: Shop By Category Showcase (Distinct Imagery) */}
       <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
@@ -184,7 +221,7 @@ export function HomePage({
           </button>
         </div>
 
-        <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-5">
+        <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:gap-5">
           {CATEGORY_SHOWCASE.map((cat) => (
             <button
               key={cat.id}
@@ -259,7 +296,7 @@ export function HomePage({
                 Flip Through Our 2026 Lookbook Magazine
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-                Browse Summer Wear sets, our Pre-School Classroom Furniture catalog (mattresses, tables, chairs &amp; cots), school wardrobes, and corporate fit guides with realistic 3D page turns.
+                Browse Summer Wear sets (R280–R330), Winter Polar Fleece Tracksuits (R330–R400), our Pre-School Mattresses &amp; Classroom Furniture catalog, and graduation regalia with realistic 3D page turns.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <button
@@ -306,12 +343,12 @@ export function HomePage({
                         <span className="font-mono">P.08</span>
                       </li>
                       <li className="flex justify-between border-b border-zinc-200 pb-1">
-                        <span>05 Pre-School Catalog</span>
+                        <span>05 Winter Tracksuits</span>
                         <span className="font-mono">P.10</span>
                       </li>
                       <li className="flex justify-between">
-                        <span>06 Corporate &amp; Scrubs</span>
-                        <span className="font-mono">P.13</span>
+                        <span>06 Pre-School Catalog</span>
+                        <span className="font-mono">P.12</span>
                       </li>
                     </ul>
                   </div>
@@ -324,7 +361,7 @@ export function HomePage({
                 <div className="relative bg-white p-3 sm:p-4 flex flex-col justify-between">
                   <div className="aspect-[3/4] w-full overflow-hidden bg-[#F5F5F7]">
                     <img
-                      src="/assets/catalog/grad-gown-crimson.jpg"
+                      src="/assets/catalog/grad-gown-maroon-flat.jpg"
                       alt="Tich & Al 2026 Lookbook Magazine Spread"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
@@ -372,7 +409,7 @@ export function HomePage({
                 Custom Institutional Tailoring &amp; Direct WhatsApp Support
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
-                Need school badge embroidery, bulk ECD sets, graduation regalia hire, or custom corporate sizing? Speak directly with Mr Tich Muchina and Ms Allison Wicks&apos; production team.
+                Need school badge embroidery, Summer Wear, Winter Polar Fleece Tracksuits, Pre-School furniture, or graduation regalia? We supply institutions across South Africa as well as Zimbabwe, Namibia &amp; Botswana (cross-border transport at client&apos;s cost). Speak directly with Mr Tich Muchina and Ms Allison Wicks&apos; production team.
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3">

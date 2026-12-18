@@ -1,6 +1,6 @@
 import { ArrowRight, MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { CartItem } from '../types';
-import { buildWhatsAppUrl, formatZAR } from '../utils/format';
+import { FREE_DELIVERY_THRESHOLD, buildWhatsAppUrl, formatZAR, PAXI_STANDARD_FEE } from '../utils/format';
 
 interface CartDrawerProps {
   open: boolean;
@@ -10,8 +10,6 @@ interface CartDrawerProps {
   onRemoveItem: (cartItemId: string) => void;
   onCheckout: () => void;
 }
-
-const FREE_DELIVERY_THRESHOLD = 3500;
 
 export function getEffectiveUnitPrice(item: CartItem): number {
   return item.quantity >= item.product.bulkMinQty
@@ -87,12 +85,12 @@ export function CartDrawer({
           <p className="text-xs font-medium text-zinc-700">
             {remainingForFreeShipping === 0 && subtotal > 0 ? (
               <span className="font-semibold text-emerald-700">
-                Unlocked: Free Nationwide Institutional Courier Delivery
+                Unlocked: Free Nationwide SA Courier or PAXI PEP Store Delivery
               </span>
             ) : (
               <span>
                 Add <strong className="tabular-nums">{formatZAR(remainingForFreeShipping)}</strong> for
-                free nationwide courier (or collect free in JHB CBD)
+                free SA delivery (PAXI from {formatZAR(PAXI_STANDARD_FEE)} or collect free in JHB CBD)
               </span>
             )}
           </p>
@@ -113,7 +111,7 @@ export function CartDrawer({
                 Your bag is empty
               </p>
               <p className="mt-1 max-w-xs text-xs text-zinc-500">
-                Explore graduation regalia, school uniforms, ECD sets, corporate scrubs, and hi-vis workwear.
+                Explore Summer Wear, Winter Polar Fleece Tracksuits, Pre-School mattresses &amp; furniture, school uniforms, and graduation regalia.
               </p>
               <button
                 type="button"
@@ -211,7 +209,7 @@ export function CartDrawer({
               </span>
             </div>
             <p className="mt-1 text-[11px] text-zinc-500">
-              Delivery options &amp; pro-forma invoice available at next step.
+              PAXI PEP Store (from R 60), Courier (R 120), Free JHB CBD Collection, or supply to Zimbabwe, Namibia &amp; Botswana (at client&apos;s cost).
             </p>
 
             <div className="mt-4 flex flex-col gap-2.5">

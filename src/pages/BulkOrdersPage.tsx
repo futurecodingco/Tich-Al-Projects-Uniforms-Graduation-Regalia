@@ -32,7 +32,7 @@ const PROCESS_STEPS = [
   {
     num: '05',
     title: 'Deliver',
-    desc: 'Arrange nationwide door-to-door courier across all 9 South African provinces.',
+    desc: 'Arrange PAXI & door-to-door courier across all 9 SA provinces, plus supply to Zimbabwe, Namibia & Botswana (at client’s cost).',
   },
 ];
 
@@ -74,13 +74,13 @@ export function BulkOrdersPage({ onNavigate }: BulkOrdersPageProps) {
       {/* Header */}
       <div className="mt-5 border-b border-zinc-200 pb-8">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F2547]">
-          Institutional Supply · Nationwide South Africa
+          Institutional Supply · SA, Zimbabwe, Namibia &amp; Botswana
         </p>
         <h1 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-[#0A0A0A] sm:text-4xl text-balance">
           Bulk Orders &amp; Custom Uniform Solutions
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
-          Fully equipped to manufacture and supply bulk orders for ECD centres, primary and high schools, universities, churches, hospitals, and corporate teams.
+          Fully equipped to manufacture and supply bulk orders for ECD centres, primary and high schools, universities, churches, hospitals, and corporate teams across South Africa — plus Zimbabwe, Namibia &amp; Botswana (transport at the client&apos;s cost).
         </p>
       </div>
 
@@ -235,8 +235,9 @@ export function BulkOrdersPage({ onNavigate }: BulkOrdersPageProps) {
                       className="mt-1.5 w-full border border-zinc-300 bg-white px-3 py-2.5 text-sm focus:border-[#0A0A0A] focus:outline-none"
                     >
                       <option>School &amp; ECD Uniforms</option>
-                      <option>Summer Wear Uniform Sets</option>
-                      <option>Pre-School Mattresses, Tables &amp; Chairs</option>
+                      <option>Summer Wear Uniform Sets (R280–R330)</option>
+                      <option>Winter Wear Tracksuits (2PC R330 / 4PC R400)</option>
+                      <option>Pre-School Mattresses (R120/R150), Tables &amp; Chairs</option>
                       <option>Graduation Regalia</option>
                       <option>Corporate &amp; Medical Scrubs</option>
                       <option>Hi-Vis &amp; Workwear</option>

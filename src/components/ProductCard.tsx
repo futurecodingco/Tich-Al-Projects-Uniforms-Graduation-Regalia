@@ -74,7 +74,7 @@ export function ProductCard({
           </div>
         )}
 
-        {/* Top-Left Wishlist Heart */}
+        {/* Top-Left Wishlist Heart (always visible on mobile touch, hover-reveal on desktop) */}
         {onToggleSave && (
           <button
             type="button"
@@ -83,10 +83,10 @@ export function ProductCard({
               onToggleSave(product.id);
             }}
             aria-label={isSaved ? `Remove ${product.name} from saved` : `Save ${product.name}`}
-            className={`absolute left-2.5 top-2.5 flex h-8 w-8 items-center justify-center backdrop-blur-sm transition-colors cursor-pointer ${
+            className={`absolute left-2 top-2 sm:left-2.5 sm:top-2.5 flex h-8 w-8 items-center justify-center backdrop-blur-sm transition-colors cursor-pointer ${
               isSaved
-                ? 'bg-[#0A0A0A] text-white'
-                : 'bg-white/90 text-[#0A0A0A] opacity-0 group-hover:opacity-100 hover:bg-[#0A0A0A] hover:text-white'
+                ? 'bg-[#0A0A0A] text-white opacity-100'
+                : 'bg-white/90 text-[#0A0A0A] opacity-100 sm:opacity-0 sm:group-hover:opacity-100 hover:bg-[#0A0A0A] hover:text-white'
             }`}
           >
             <Heart className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
@@ -185,7 +185,7 @@ export function ProductCard({
           <button
             type="button"
             onClick={(e) => handleQuickSize(e, product.sizes[0])}
-            className="inline-flex sm:hidden items-center gap-1 border border-zinc-300 px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#0A0A0A] hover:border-[#0A0A0A] cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex sm:hidden min-h-[34px] items-center gap-1 border border-[#0A0A0A] bg-[#0A0A0A] px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-white active:bg-[#0F2547] cursor-pointer whitespace-nowrap shrink-0"
           >
             <Plus className="h-3 w-3" /> Add
           </button>

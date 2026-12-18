@@ -6,6 +6,9 @@ import {
   buildWhatsAppUrl,
   COMPANY_EMAIL,
   COMPANY_REG,
+  SOCIAL_FACEBOOK_URL,
+  SOCIAL_INSTAGRAM_URL,
+  SOCIAL_TIKTOK_URL,
   WHATSAPP_NUMBER_DISPLAY,
 } from '../utils/format';
 
@@ -16,7 +19,7 @@ interface ContactPageProps {
 export function ContactPage({ onNavigate }: ContactPageProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [topic, setTopic] = useState('School & ECD Uniforms');
+  const [topic, setTopic] = useState('Summer Wear & School Uniforms');
   const [message, setMessage] = useState('');
 
   const whatsappHref = buildWhatsAppUrl(
@@ -119,7 +122,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   President Street, Johannesburg CBD, Gauteng
                 </p>
                 <p className="mt-0.5 text-xs text-zinc-600">
-                  Nationwide South African Courier · Reg. {COMPANY_REG}
+                  PAXI PEP Store Pickup (From R60) · SA Courier · Supply to Zimbabwe, Namibia &amp; Botswana (at client&apos;s cost) · Reg. {COMPANY_REG}
                 </p>
               </div>
             </div>
@@ -128,14 +131,37 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               <Clock className="mt-0.5 h-5 w-5 text-[#0F2547] shrink-0" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
-                  Trading Hours &amp; Social
+                  Trading Hours &amp; Social Media
                 </p>
                 <p className="mt-1 text-xs text-zinc-700">
                   Mon – Fri: 08:00 – 17:00 · Sat: 08:30 – 13:30
                 </p>
-                <p className="mt-1 text-xs text-zinc-600">
-                  Facebook: <strong>Tich &amp; Al Graduation Regalia</strong>
-                </p>
+                <div className="mt-2.5 flex flex-wrap gap-3 text-xs font-semibold text-[#0F2547]">
+                  <a
+                    href={SOCIAL_FACEBOOK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-[#0A0A0A]"
+                  >
+                    Facebook: Tich &amp; Al Graduation Regalia
+                  </a>
+                  <a
+                    href={SOCIAL_INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-[#0A0A0A]"
+                  >
+                    Instagram: @TICHALPROJECTS
+                  </a>
+                  <a
+                    href={SOCIAL_TIKTOK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-[#0A0A0A]"
+                  >
+                    TikTok: @tich..al.projects
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -194,12 +220,15 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 onChange={(e) => setTopic(e.target.value)}
                 className="mt-1.5 w-full border border-zinc-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#075E54] focus:outline-none"
               >
-                <option>School &amp; ECD Uniforms</option>
-                <option>Graduation Regalia (Purchase / Hire)</option>
+                <option>Summer Wear &amp; School Uniforms</option>
+                <option>Winter Wear Tracksuits (2PC R330 / 4PC R400)</option>
+                <option>Pre-School Catalog (Mattresses R120/R150, Tables &amp; Chairs)</option>
+                <option>Graduation Regalia (Degree / Junior ECD)</option>
+                <option>Cross-Border Supply (Zimbabwe, Namibia &amp; Botswana)</option>
                 <option>Corporate &amp; Medical Scrubs</option>
                 <option>Hi-Vis Workwear &amp; Conti Suits</option>
                 <option>Church &amp; Clergy Vestments</option>
-                <option>Order Tracking / Workshop Fitting</option>
+                <option>PAXI Delivery / Workshop Fitting</option>
               </select>
             </div>
 

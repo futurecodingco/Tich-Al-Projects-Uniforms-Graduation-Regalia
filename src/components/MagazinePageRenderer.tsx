@@ -20,6 +20,9 @@ import {
   COMPANY_EMAIL,
   COMPANY_REG,
   formatZAR,
+  SOCIAL_FACEBOOK_URL,
+  SOCIAL_INSTAGRAM_URL,
+  SOCIAL_TIKTOK_URL,
   WHATSAPP_NUMBER_DISPLAY,
 } from '../utils/format';
 
@@ -122,7 +125,7 @@ export function MagazinePageRenderer({
                 </div>
               </div>
               <span className="border border-[#E5C158]/50 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#E5C158]">
-                SA Catalog
+                SA &amp; SADC
               </span>
             </div>
 
@@ -135,13 +138,13 @@ export function MagazinePageRenderer({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                 <p className="absolute bottom-2.5 left-2.5 right-2.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                  Tailored School &amp; Corporate Wear
+                  Tailored School &amp; Summer Wear
                 </p>
               </div>
               <div className="col-span-5 grid grid-rows-2 gap-2.5">
                 <div className="relative overflow-hidden bg-zinc-900">
                   <img
-                    src="/assets/catalog/grad-gown-crimson.jpg"
+                    src="/assets/catalog/grad-gown-maroon-flat.jpg"
                     alt="Graduation Regalia"
                     className="h-full w-full object-cover object-top"
                   />
@@ -152,13 +155,13 @@ export function MagazinePageRenderer({
                 </div>
                 <div className="relative overflow-hidden bg-zinc-900">
                   <img
-                    src="/assets/catalog/scrub-sky-blue-set.jpg"
-                    alt="Medical Scrubs & Hospitality"
+                    src="/assets/catalog/winter-4pc-navy-red.jpg"
+                    alt="Winter Polar Fleece Tracksuits"
                     className="h-full w-full object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <p className="absolute bottom-2 left-2 text-[9px] font-bold uppercase tracking-wider text-white">
-                    Scrubs &amp; Workwear
+                    Winter Tracksuits
                   </p>
                 </div>
               </div>
@@ -807,8 +810,8 @@ export function MagazinePageRenderer({
                 },
                 {
                   step: '05',
-                  title: 'Nationwide SA Courier or Collection',
-                  desc: 'Free courier across all 9 South African provinces for orders over R3,500.',
+                  title: 'SA Delivery or Zim, Nam & Botswana Export',
+                  desc: 'PAXI PEP Store (from R60), SA Courier (free over R3,500), JHB CBD pickup, or export to Zimbabwe, Namibia & Botswana (at client’s cost).',
                 },
               ].map((item) => (
                 <div
@@ -975,7 +978,7 @@ export function MagazinePageRenderer({
                   Let&apos;s Dress Your Team
                 </h2>
                 <p className="text-[11px] leading-relaxed text-zinc-300">
-                  Directed by Mr Tich Muchina &amp; Ms Allison Wicks. Custom school uniforms, graduation regalia &amp; corporate attire crafted in Johannesburg CBD.
+                  Directed by Mr Tich Muchina &amp; Ms Allison Wicks. Supplying uniforms, tracksuits, Pre-School furniture &amp; regalia across South Africa, Zimbabwe, Namibia &amp; Botswana (at client&apos;s cost).
                 </p>
                 <div className="space-y-1.5 pt-1 text-[10px] text-zinc-300">
                   <p className="flex items-center gap-2">
@@ -992,6 +995,38 @@ export function MagazinePageRenderer({
                     <Mail className="h-3.5 w-3.5 text-[#E5C158] shrink-0" />
                     <span className="truncate">{COMPANY_EMAIL}</span>
                   </p>
+                </div>
+                <div className="flex flex-wrap gap-2.5 pt-1 text-[10px] font-semibold text-[#E5C158]">
+                  <a
+                    href={SOCIAL_FACEBOOK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onPointerDown={stopDrag}
+                    onClick={(e) => e.stopPropagation()}
+                    className="underline hover:text-white"
+                  >
+                    Facebook
+                  </a>
+                  <a
+                    href={SOCIAL_INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onPointerDown={stopDrag}
+                    onClick={(e) => e.stopPropagation()}
+                    className="underline hover:text-white"
+                  >
+                    Instagram
+                  </a>
+                  <a
+                    href={SOCIAL_TIKTOK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onPointerDown={stopDrag}
+                    onClick={(e) => e.stopPropagation()}
+                    className="underline hover:text-white"
+                  >
+                    TikTok
+                  </a>
                 </div>
               </div>
             </div>

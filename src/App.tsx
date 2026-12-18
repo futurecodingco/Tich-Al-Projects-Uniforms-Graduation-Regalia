@@ -2,6 +2,7 @@ import { Check } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { CartDrawer } from './components/CartDrawer';
 import { Footer } from './components/Footer';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { Navbar } from './components/Navbar';
 import { SizeGuideModal } from './components/SizeGuideModal';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
@@ -220,7 +221,11 @@ export default function App() {
   const wishlistProducts = PRODUCTS.filter((p) => wishlistIds.includes(p.id));
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#0A0A0A]">
+    <div
+      className={`flex min-h-screen flex-col bg-white text-[#0A0A0A] ${
+        route.page === 'product' ? 'pb-32 lg:pb-0' : 'pb-16 lg:pb-0'
+      }`}
+    >
       <Navbar
         route={route}
         onNavigate={navigate}
@@ -327,19 +332,29 @@ export default function App() {
         onClose={() => setSizeGuideOpen(false)}
       />
 
+      <MobileBottomNav
+        route={route}
+        cartCount={cartCount}
+        onNavigate={navigate}
+        onOpenCart={() => setCartOpen(true)}
+        onOpenWhatsApp={() => setWhatsAppOpen((prev) => !prev)}
+      />
+
       <WhatsAppWidget
         externalOpen={whatsAppOpen}
         onToggleExternal={setWhatsAppOpen}
       />
 
       {toastMessage && (
-        <div className="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 bg-[#0A0A0A] px-5 py-3 text-xs font-semibold text-white shadow-xl">
-          <Check className="h-4 w-4 text-[#E5C158] shrink-0" />
-          <span className="whitespace-nowrap">{toastMessage}</span>
+        <div className="fixed bottom-20 left-1/2 z-50 flex w-[calc(100%-24px)] max-w-md -translate-x-1/2 items-center justify-between gap-3 bg-[#0A0A0A] px-4 py-3 text-xs font-semibold text-white shadow-xl lg:bottom-5 lg:w-auto">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Check className="h-4 w-4 text-[#E5C158] shrink-0" />
+            <span className="truncate">{toastMessage}</span>
+          </div>
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="ml-1 underline underline-offset-2 text-[#E5C158] hover:text-white cursor-pointer whitespace-nowrap"
+            className="shrink-0 underline underline-offset-2 text-[#E5C158] hover:text-white cursor-pointer whitespace-nowrap"
           >
             View Bag
           </button>

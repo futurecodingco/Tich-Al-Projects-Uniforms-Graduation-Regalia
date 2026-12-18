@@ -1,8 +1,20 @@
-import { CheckCircle2, ChevronLeft, ChevronRight, Lock, MapPin, MessageCircle, Printer, ShoppingBag, Truck } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, ChevronRight, Globe, Lock, MapPin, MessageCircle, Package, Printer, ShoppingBag, Truck, Zap } from 'lucide-react';
 import { useState } from 'react';
 import { getEffectiveUnitPrice } from '../components/CartDrawer';
 import { CartItem, CheckoutFormData, ConfirmedOrder, PageRoute } from '../types';
-import { buildWhatsAppUrl, COMPANY_EMAIL, formatZAR, WHATSAPP_NUMBER_DISPLAY } from '../utils/format';
+import {
+  buildWhatsAppUrl,
+  COMPANY_EMAIL,
+  COURIER_FEE,
+  formatDeliverySummary,
+  formatZAR,
+  FREE_DELIVERY_THRESHOLD,
+  getShippingFee,
+  PAXI_EXPRESS_FEE,
+  PAXI_STANDARD_FEE,
+  SADC_COUNTRIES,
+  WHATSAPP_NUMBER_DISPLAY,
+} from '../utils/format';
 
 interface CheckoutPageProps {
   items: CartItem[];
@@ -32,7 +44,10 @@ export function CheckoutPage({ items, onNavigate, onOrderComplete }: CheckoutPag
     institutionName: '',
     phone: '',
     email: '',
-    deliveryMethod: 'courier',
+    deliveryMethod: 'paxi_standard',
+    exportCountry: 'Zimbabwe',
+    paxiStoreName: '',
+    paxiPointCode: '',
     address: '',
     suburb: '',
     city: 'Johannesburg',
@@ -46,8 +61,9 @@ export function CheckoutPage({ items, onNavigate, onOrderComplete }: CheckoutPag
     (sum, item) => sum + getEffectiveUnitPrice(item) * item.quantity,
     0
   );
-  const shippingFee =
-    form.deliveryMethod === 'collection' || subtotal >= 3500 ? 0 : 120;
+  const isPaxiMethod =
+    form.deliveryMethod === 'paxi_standard' || form.deliveryMethod === 'paxi_express';
+  const shippingFee = getShippingFee(form.deliveryMethod, subtotal);
   const total = subtotal + shippingFee;
 
   const handleStep1Next = (e: React.FormEvent) => {
@@ -67,6 +83,14 @@ export function CheckoutPage({ items, onNavigate, onOrderComplete }: CheckoutPag
       (!form.address.trim() || !form.city.trim() || !form.postalCode.trim())
     ) {
       setError('Please complete your street address, city, and postal code.');
+      return;
+    }
+    if (isPaxiMethod && (!form.paxiStoreName?.trim() || !form.city.trim())) {
+      setError('Please enter your nearest PEP Store / PAXI Point name and town or city.');
+      return;
+    }
+    if (form.deliveryMethod === 'sadc_export' && !form.city.trim()) {
+      setError('Please enter your destination city or town in Zimbabwe, Namibia, or Botswana.');
       return;
     }
     setError('');
@@ -102,13 +126,15 @@ export function CheckoutPage({ items, onNavigate, onOrderComplete }: CheckoutPag
     return buildWhatsAppUrl(
       `New Order Confirmation ${order.orderNumber}\nName: ${order.customer.fullName}${
         order.customer.institutionName ? `\nInstitution: ${order.customer.institutionName}` : ''
-      }\nPhone: ${order.customer.phone}\nDelivery: ${
-        order.customer.deliveryMethod === 'collection'
-          ? 'JHB CBD Workshop Collection (President St)'
-          : `${order.customer.address}, ${order.customer.city}, ${order.customer.province} ${order.customer.postalCode}`
-      }\nPayment: ${order.customer.paymentMethod.toUpperCase()}\n\nItems:\n${lines}\n\nTotal: ${formatZAR(
-        order.total
-      )}`
+      }\nPhone: ${order.customer.phone}\nDelivery: ${formatDeliverySummary(
+        order.customer
+      )}\nPayment: ${order.customer.paymentMethod.toUpperCase()}\n\nItems:\n${lines}\n\nDelivery Fee: ${
+        order.customer.deliveryMethod === 'sadc_export'
+          ? 'Cross-border freight at client’s cost'
+          : order.shippingFee === 0
+            ? 'FREE'
+            : formatZAR(order.shippingFee)
+      }\nTotal: ${formatZAR(order.total)}`
     );
   };
 
@@ -172,9 +198,7 @@ export function CheckoutPage({ items, onNavigate, onOrderComplete }: CheckoutPag
               <div>
                 <p className="font-semibold uppercase tracking-wider text-zinc-500">Fulfilment</p>
                 <p className="mt-1 font-semibold text-[#0A0A0A]">
-                  {confirmedOrder.customer.deliveryMethod === 'collection'
-                    ? 'JHB CBD Workshop Collection (President Street)'
-                    : `${confirmedOrder.customer.address}, ${confirmedOrder.customer.city}, ${confirmedOrder.customer.province}`}
+                  {formatDeliverySummary(confirmedOrder.customer)}
                 </p>
               </div>
             </div>
@@ -317,30 +341,77 @@ export function CheckoutPage({ items, onNavigate, onOrderComplete }: CheckoutPag
                 <div className="grid gap-3 sm:grid-cols-2">
                   <button
                     type="button"
+                    onClick={() => setForm({ ...form, deliveryMethod: 'paxi_standard' })}
+                    className={`flex items-start gap-3 border p-4 text-left transition-colors cursor-pointer ${
+                      form.deliveryMethod === 'paxi_standard'
+                        ? 'border-[#0A0A0A] bg-zinc-50 ring-1 ring-[#0A0A0A]'
+                        : 'border-zinc-200 hover:border-zinc-400'
+                    }`}
+                  >
+                    <Package className="mt-0.5 h-4 w-4 text-[#0F2547] shrink-0" />
+                    <div>
+                      <p className="text-xs font-bold uppercase text-[#0A0A0A]">
+                        PAXI PEP Store (7–9 Days)
+                      </p>
+                      <p className="mt-1 text-xs text-zinc-500">
+                        {subtotal >= FREE_DELIVERY_THRESHOLD
+                          ? 'FREE (Order over R3,500)'
+                          : `${formatZAR(PAXI_STANDARD_FEE)} · Collect at 2,800+ PEP Points`}
+                      </p>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setForm({ ...form, deliveryMethod: 'paxi_express' })}
+                    className={`flex items-start gap-3 border p-4 text-left transition-colors cursor-pointer ${
+                      form.deliveryMethod === 'paxi_express'
+                        ? 'border-[#0A0A0A] bg-zinc-50 ring-1 ring-[#0A0A0A]'
+                        : 'border-zinc-200 hover:border-zinc-400'
+                    }`}
+                  >
+                    <Zap className="mt-0.5 h-4 w-4 text-[#0F2547] shrink-0" />
+                    <div>
+                      <p className="text-xs font-bold uppercase text-[#0A0A0A]">
+                        PAXI Express (3–5 Days)
+                      </p>
+                      <p className="mt-1 text-xs text-zinc-500">
+                        {subtotal >= FREE_DELIVERY_THRESHOLD
+                          ? 'FREE (Order over R3,500)'
+                          : `${formatZAR(PAXI_EXPRESS_FEE)} · Priority PEP Collection`}
+                      </p>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
                     onClick={() => setForm({ ...form, deliveryMethod: 'courier' })}
-                    className={`flex items-start gap-3 border p-4 text-left cursor-pointer ${
+                    className={`flex items-start gap-3 border p-4 text-left transition-colors cursor-pointer ${
                       form.deliveryMethod === 'courier'
-                        ? 'border-[#0A0A0A] bg-zinc-50'
-                        : 'border-zinc-200'
+                        ? 'border-[#0A0A0A] bg-zinc-50 ring-1 ring-[#0A0A0A]'
+                        : 'border-zinc-200 hover:border-zinc-400'
                     }`}
                   >
                     <Truck className="mt-0.5 h-4 w-4 text-[#0F2547] shrink-0" />
                     <div>
                       <p className="text-xs font-bold uppercase text-[#0A0A0A]">
-                        Nationwide SA Courier
+                        Door-to-Door SA Courier
                       </p>
                       <p className="mt-1 text-xs text-zinc-500">
-                        {subtotal >= 3500 ? 'FREE (Order over R3,500)' : 'R 120.00 flat courier'}
+                        {subtotal >= FREE_DELIVERY_THRESHOLD
+                          ? 'FREE (Order over R3,500)'
+                          : `${formatZAR(COURIER_FEE)} flat nationwide`}
                       </p>
                     </div>
                   </button>
+
                   <button
                     type="button"
                     onClick={() => setForm({ ...form, deliveryMethod: 'collection' })}
-                    className={`flex items-start gap-3 border p-4 text-left cursor-pointer ${
+                    className={`flex items-start gap-3 border p-4 text-left transition-colors cursor-pointer ${
                       form.deliveryMethod === 'collection'
-                        ? 'border-[#0A0A0A] bg-zinc-50'
-                        : 'border-zinc-200'
+                        ? 'border-[#0A0A0A] bg-zinc-50 ring-1 ring-[#0A0A0A]'
+                        : 'border-zinc-200 hover:border-zinc-400'
                     }`}
                   >
                     <MapPin className="mt-0.5 h-4 w-4 text-[#0F2547] shrink-0" />
@@ -351,7 +422,103 @@ export function CheckoutPage({ items, onNavigate, onOrderComplete }: CheckoutPag
                       <p className="mt-1 text-xs text-zinc-500">President Street · FREE</p>
                     </div>
                   </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm({
+                        ...form,
+                        deliveryMethod: 'sadc_export',
+                        exportCountry: form.exportCountry ?? 'Zimbabwe',
+                        city: form.city === 'Johannesburg' ? '' : form.city,
+                      })
+                    }
+                    className={`sm:col-span-2 flex items-start gap-3 border p-4 text-left transition-colors cursor-pointer ${
+                      form.deliveryMethod === 'sadc_export'
+                        ? 'border-[#0A0A0A] bg-zinc-50 ring-1 ring-[#0A0A0A]'
+                        : 'border-zinc-200 hover:border-zinc-400'
+                    }`}
+                  >
+                    <Globe className="mt-0.5 h-4 w-4 text-[#0F2547] shrink-0" />
+                    <div>
+                      <p className="text-xs font-bold uppercase text-[#0A0A0A]">
+                        Cross-Border Supply: Zimbabwe, Namibia &amp; Botswana
+                      </p>
+                      <p className="mt-1 text-xs text-zinc-500">
+                        Export supply available · Transport &amp; border freight arranged at the client&apos;s cost
+                      </p>
+                    </div>
+                  </button>
                 </div>
+
+                {isPaxiMethod && (
+                  <div className="space-y-4 border border-zinc-200 bg-zinc-50 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#0F2547]">
+                        PEP Store PAXI Collection Details
+                      </p>
+                      <a
+                        href="https://www.paxi.co.za/points"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] font-semibold text-[#0F2547] underline underline-offset-2"
+                      >
+                        Find a PAXI Point Code ↗
+                      </a>
+                    </div>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-600">
+                          PEP Store / Mall Name *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={form.paxiStoreName ?? ''}
+                          onChange={(e) => setForm({ ...form, paxiStoreName: e.target.value })}
+                          placeholder="e.g. PEP Johannesburg Pritchard St / Soweto Maponya"
+                          className="mt-1 w-full border border-zinc-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0A0A0A] focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-600">
+                          PAXI Point Code (Optional)
+                        </label>
+                        <input
+                          type="text"
+                          value={form.paxiPointCode ?? ''}
+                          onChange={(e) => setForm({ ...form, paxiPointCode: e.target.value })}
+                          placeholder="e.g. P4382 (if known)"
+                          className="mt-1 w-full border border-zinc-300 bg-white px-3.5 py-2.5 text-sm uppercase focus:border-[#0A0A0A] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <input
+                        type="text"
+                        required
+                        value={form.city}
+                        onChange={(e) => setForm({ ...form, city: e.target.value })}
+                        placeholder="Town / City *"
+                        className="border border-zinc-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0A0A0A] focus:outline-none"
+                      />
+                      <select
+                        value={form.province}
+                        onChange={(e) => setForm({ ...form, province: e.target.value })}
+                        className="border border-zinc-300 bg-white px-3 py-2.5 text-sm focus:border-[#0A0A0A] focus:outline-none"
+                      >
+                        {SA_PROVINCES.map((p) => (
+                          <option key={p} value={p}>
+                            {p}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <p className="text-[11px] text-zinc-500">
+                      PEP sends an SMS with your collection PIN as soon as your uniforms arrive at your chosen PAXI counter.
+                    </p>
+                  </div>
+                )}
 
                 {form.deliveryMethod === 'courier' && (
                   <div className="space-y-4 pt-2">
@@ -392,6 +559,53 @@ export function CheckoutPage({ items, onNavigate, onOrderComplete }: CheckoutPag
                         className="border border-zinc-300 px-3.5 py-2.5 text-sm focus:border-[#0A0A0A] focus:outline-none"
                       />
                     </div>
+                  </div>
+                )}
+
+                {form.deliveryMethod === 'sadc_export' && (
+                  <div className="space-y-4 border border-zinc-200 bg-zinc-50 p-4">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#0F2547]">
+                      Cross-Border Destination (Client Pays Freight)
+                    </p>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-600">
+                          Country *
+                        </label>
+                        <select
+                          value={form.exportCountry ?? 'Zimbabwe'}
+                          onChange={(e) =>
+                            setForm({
+                              ...form,
+                              exportCountry: e.target.value as 'Zimbabwe' | 'Namibia' | 'Botswana',
+                            })
+                          }
+                          className="mt-1 w-full border border-zinc-300 bg-white px-3 py-2.5 text-sm focus:border-[#0A0A0A] focus:outline-none"
+                        >
+                          {SADC_COUNTRIES.map((country) => (
+                            <option key={country} value={country}>
+                              {country}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-600">
+                          Destination City / Town *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={form.city}
+                          onChange={(e) => setForm({ ...form, city: e.target.value })}
+                          placeholder="e.g. Harare, Windhoek, Gaborone"
+                          className="mt-1 w-full border border-zinc-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#0A0A0A] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                    <p className="text-[11px] text-zinc-600">
+                      We manufacture and pack your full uniform order in Johannesburg CBD and hand over to your nominated cross-border courier or freight transporter at the client&apos;s cost.
+                    </p>
                   </div>
                 )}
 
@@ -509,7 +723,11 @@ export function CheckoutPage({ items, onNavigate, onOrderComplete }: CheckoutPag
               <div className="flex justify-between text-zinc-600">
                 <span>Delivery</span>
                 <span className="tabular-nums">
-                  {shippingFee === 0 ? 'FREE' : formatZAR(shippingFee)}
+                  {form.deliveryMethod === 'sadc_export'
+                    ? "At Client's Cost"
+                    : shippingFee === 0
+                      ? 'FREE'
+                      : formatZAR(shippingFee)}
                 </span>
               </div>
               <div className="flex justify-between border-t border-zinc-200 pt-3 text-base font-bold text-[#0A0A0A]">

@@ -4,6 +4,7 @@ import {
   Heart,
   MessageCircle,
   Minus,
+  Package,
   Plus,
   Ruler,
   ShieldCheck,
@@ -13,7 +14,7 @@ import { useEffect, useState } from 'react';
 import { ProductCard } from '../components/ProductCard';
 import { PRODUCTS } from '../data/products';
 import { PageRoute, Product } from '../types';
-import { buildWhatsAppUrl, formatZAR, WHATSAPP_NUMBER_DISPLAY } from '../utils/format';
+import { buildWhatsAppUrl, formatZAR, PAXI_STANDARD_FEE, WHATSAPP_NUMBER_DISPLAY } from '../utils/format';
 
 interface ProductDetailPageProps {
   productId: string;
@@ -340,17 +341,48 @@ export function ProductDetailPage({
             </a>
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-3 border-t border-zinc-200 pt-4 text-xs text-zinc-500">
+          <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-zinc-200 pt-4 text-xs text-zinc-600 sm:grid-cols-3">
             <div className="flex items-center gap-2">
-              <Truck className="h-4 w-4 text-zinc-700 shrink-0" />
-              <span>Nationwide SA Delivery</span>
+              <Package className="h-4 w-4 text-[#0F2547] shrink-0" />
+              <span>PAXI PEP Store ({formatZAR(PAXI_STANDARD_FEE)})</span>
             </div>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-zinc-700 shrink-0" />
-              <span>Johannesburg CBD Workshop</span>
+              <Truck className="h-4 w-4 text-[#0F2547] shrink-0" />
+              <span>Free Courier Over R3,500</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-[#0F2547] shrink-0" />
+              <span>JHB CBD Workshop Pickup</span>
             </div>
           </div>
         </form>
+      </div>
+
+      {/* Sticky Mobile Quick Add-to-Bag Dock (sits cleanly above MobileBottomNav) */}
+      <div className="fixed bottom-[57px] inset-x-0 z-30 flex items-center justify-between gap-3 border-t border-zinc-200 bg-white/95 px-4 py-2.5 backdrop-blur-md lg:hidden shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+        <div className="min-w-0">
+          <p className="truncate text-[11px] font-semibold text-zinc-500">
+            Size {selectedSize} · {selectedColor}
+          </p>
+          <p className="text-sm font-extrabold text-[#0A0A0A] tabular-nums">
+            {formatZAR(lineTotal)}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() =>
+            onAddToCart(
+              product,
+              selectedSize,
+              selectedColor,
+              quantity,
+              embroideryNote.trim() || undefined
+            )
+          }
+          className="shrink-0 bg-[#0A0A0A] px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white active:bg-[#0F2547] cursor-pointer"
+        >
+          Add to Bag ({quantity})
+        </button>
       </div>
 
       {/* Related Products Row */}
