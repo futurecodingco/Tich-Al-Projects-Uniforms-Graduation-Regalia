@@ -171,15 +171,16 @@ export function ProductDetailPage({
             <span className="text-2xl font-bold text-[#0A0A0A] tabular-nums">
               {formatZAR(activeUnitPrice)}
             </span>
-            {isBulkTier ? (
-              <span className="text-xs font-semibold text-emerald-700">
-                Bulk Institutional Rate Applied ({product.bulkMinQty}+ units)
-              </span>
-            ) : (
-              <span className="text-xs text-zinc-500 tabular-nums">
-                Bulk {product.bulkMinQty}+ units: {formatZAR(product.bulkPrice)} ea
-              </span>
-            )}
+            {product.bulkPrice < product.price &&
+              (isBulkTier ? (
+                <span className="text-xs font-semibold text-emerald-700">
+                  Bulk Institutional Rate Applied ({product.bulkMinQty}+ units)
+                </span>
+              ) : (
+                <span className="text-xs text-zinc-500 tabular-nums">
+                  Bulk {product.bulkMinQty}+ units: {formatZAR(product.bulkPrice)} ea
+                </span>
+              ))}
           </div>
 
           <p className="mt-4 text-sm leading-relaxed text-zinc-600">{product.description}</p>
@@ -301,7 +302,7 @@ export function ProductDetailPage({
               </div>
             </div>
 
-            {quantity < product.bulkMinQty && (
+            {product.bulkPrice < product.price && quantity < product.bulkMinQty && (
               <button
                 type="button"
                 onClick={() => setQuantity(product.bulkMinQty)}
@@ -312,7 +313,7 @@ export function ProductDetailPage({
             )}
           </div>
 
-          {isBulkTier && (
+          {product.bulkPrice < product.price && isBulkTier && (
             <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-emerald-700">
               <Check className="h-4 w-4" />
               You save {formatZAR((product.price - product.bulkPrice) * quantity)} on this bulk order.

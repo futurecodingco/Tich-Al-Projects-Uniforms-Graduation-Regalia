@@ -42,15 +42,15 @@ const CATEGORY_SHOWCASE: {
   {
     id: 'graduation',
     title: 'Graduation Regalia',
-    startingPrice: 380,
-    image: '/assets/catalog/grad-gown-maroon-flat.jpg',
-    subtitle: 'Degree & Junior ECD Graduation Sets',
+    startingPrice: 100,
+    image: '/assets/catalog/grad-degree-sky-grey-hood.jpg',
+    subtitle: 'Diploma R450–R800 · Degree R550–R950 · Hats R100/R120',
   },
   {
     id: 'school',
     title: 'School Blazers & Knitwear',
     startingPrice: 195,
-    image: '/assets/catalog/school-braided-blazer.jpg',
+    image: '/assets/catalog/blazer-navy-gold-braid.jpg',
     subtitle: 'Blazers, Pinafores & Jerseys',
   },
   {
@@ -77,9 +77,9 @@ const CATEGORY_SHOWCASE: {
   {
     id: 'church',
     title: 'Church & Faith Uniforms',
-    startingPrice: 490,
-    image: '/assets/catalog/church-guild-dresses.jpg',
-    subtitle: 'Clergy Cassocks & Guild Dresses',
+    startingPrice: 250,
+    image: '/assets/catalog/church-clergy-shirt-black.jpg',
+    subtitle: 'Clergy Shirts (R250), Cassocks, Robes & Coats',
   },
 ];
 

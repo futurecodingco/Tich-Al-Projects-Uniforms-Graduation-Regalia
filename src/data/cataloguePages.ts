@@ -44,7 +44,7 @@ export const CATALOGUE_CHAPTERS: CatalogueChapter[] = [
   {
     number: '02',
     title: 'Academic Graduation Regalia',
-    subtitle: 'Degree gowns & junior ECD graduation ceremony sets',
+    subtitle: 'Diploma R450–R800 · Degree R550–R950 · Hats R100/R120',
     pageNumber: 4,
   },
   {
@@ -80,7 +80,7 @@ export const CATALOGUE_CHAPTERS: CatalogueChapter[] = [
   {
     number: '08',
     title: 'Hi-Vis Workwear & Church Vestments',
-    subtitle: 'Reflective conti suits, safety parkas, cassocks & guild dresses',
+    subtitle: 'Reflective conti suits, Pastors Clergy Shirts (R250), cassocks & robes',
     pageNumber: 15,
   },
   {
@@ -129,19 +129,24 @@ export const CATALOGUE_PAGES: CataloguePageData[] = [
   {
     pageNumber: 4,
     sectionLabel: 'Chapter 02 · Regalia',
-    title: 'Academic Excellence',
-    subtitle: 'Heavyweight matte gabardine degree regalia & junior ECD graduation gowns',
+    title: 'Graduation Regalia & Caps',
+    subtitle: 'Diploma R450 / R650 / R800 · Degree R550 / R750 / R950 · Hats Adult R120 / Kids R100',
     theme: 'light',
-    layout: 'showcase-2',
-    productIds: ['grad-degree-full-set', 'grad-ecd-junior-set'],
-    swatches: [
-      { name: 'Crimson', hex: '#DC2626' },
-      { name: 'Maroon', hex: '#7F1D1D' },
-      { name: 'Royal Gold', hex: '#C59B27' },
-      { name: 'Obsidian', hex: '#18181B' },
+    layout: 'editorial-4',
+    productIds: [
+      'grad-degree-full-set',
+      'grad-diploma-full-set',
+      'grad-hat-adult',
+      'grad-hat-kids',
     ],
-    calloutTitle: 'Faculty Colour Stoles',
-    calloutBody: 'Custom satin sash piping for every college, varsity & crèche graduation.',
+    swatches: [
+      { name: 'Sky Grey', hex: '#7DD3FC' },
+      { name: 'Royal Blue', hex: '#2563EB' },
+      { name: 'Maroon', hex: '#7F1D1D' },
+      { name: 'Gold Trim', hex: '#C59B27' },
+    ],
+    calloutTitle: 'Exact Regalia Pricing',
+    calloutBody: 'Gown only, Gown + Belt, or Full Set with adjustable mortarboard hat.',
   },
   {
     pageNumber: 5,
@@ -345,19 +350,24 @@ export const CATALOGUE_PAGES: CataloguePageData[] = [
   {
     pageNumber: 16,
     sectionLabel: 'Chapter 07 · Faith & Choir',
-    title: 'Church Vestments & Guild Dresses',
-    subtitle: 'Dignified liturgical cassocks, fringed cinctures & coordinated guild dresses',
+    title: 'Clergy Shirts, Cassocks & Robes',
+    subtitle: 'Pastors Clergy Shirts (R250 · XS–4XL), three-pleat cassocks, robes & Zion sets',
     theme: 'ivory',
-    layout: 'showcase-2',
-    productIds: ['church-clergy-cassock', 'church-guild-uniform-dress'],
+    layout: 'editorial-4',
+    productIds: [
+      'church-pastors-clergy-shirt',
+      'church-clergy-cassock',
+      'church-pastoral-liturgical-robes',
+      'church-zion-uniform-sets',
+    ],
     swatches: [
-      { name: 'Magenta Trim', hex: '#A21CAF' },
-      { name: 'Royal Gold', hex: '#C59B27' },
-      { name: 'Navy & White', hex: '#0F2547' },
-      { name: 'Soft Blush', hex: '#FBCFE8' },
+      { name: 'Clergy Black', hex: '#18181B' },
+      { name: 'Maroon', hex: '#7F1D1D' },
+      { name: 'Royal Purple', hex: '#6D28D9' },
+      { name: 'Bottle Green', hex: '#166534' },
     ],
     calloutTitle: 'Congregation Sizing',
-    calloutBody: 'Bespoke robe lengths & women’s guild runs from sizes 32 to 46.',
+    calloutBody: 'Pastors Clergy Shirts R250 in XS–4XL, plus bespoke robe & Zion set runs.',
   },
   {
     pageNumber: 17,

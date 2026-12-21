@@ -392,9 +392,11 @@ export function MagazinePageRenderer({
                       <span className="text-xs font-extrabold text-[#0F2547] tabular-nums">
                         {formatZAR(product.price)}
                       </span>
-                      <span className="text-[9px] text-zinc-500 tabular-nums">
-                        Bulk {formatZAR(product.bulkPrice)}
-                      </span>
+                      {product.bulkPrice < product.price && (
+                        <span className="text-[9px] text-zinc-500 tabular-nums">
+                          Bulk {formatZAR(product.bulkPrice)}
+                        </span>
+                      )}
                     </div>
                     <div className="mt-2 grid grid-cols-2 gap-1.5">
                       <button

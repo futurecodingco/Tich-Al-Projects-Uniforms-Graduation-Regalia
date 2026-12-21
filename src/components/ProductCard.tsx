@@ -177,9 +177,11 @@ export function ProductCard({
             <p className="text-[15px] font-bold text-[#0A0A0A] tabular-nums">
               {formatZAR(product.price)}
             </p>
-            <p className="text-[11px] text-zinc-500 tabular-nums">
-              {product.bulkMinQty}+ units: {formatZAR(product.bulkPrice)} ea
-            </p>
+            {product.bulkPrice < product.price && (
+              <p className="text-[11px] text-zinc-500 tabular-nums">
+                {product.bulkMinQty}+ units: {formatZAR(product.bulkPrice)} ea
+              </p>
+            )}
           </div>
 
           <button

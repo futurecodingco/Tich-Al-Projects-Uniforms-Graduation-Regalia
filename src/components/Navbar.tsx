@@ -45,6 +45,11 @@ const ANNOUNCEMENTS = [
     route: { page: 'shop', category: 'summer' } as PageRoute,
   },
   {
+    text: 'Graduation: Diploma R450–R800 · Degree R550–R950 · Hats R100/R120 · Clergy Shirts R250 (XS–4XL)',
+    cta: 'Shop Regalia',
+    route: { page: 'shop', category: 'graduation' } as PageRoute,
+  },
+  {
     text: 'Pre-School Mattresses (R120 & R150) + Plastic Tables & Chairs Now Live',
     cta: 'View Catalog',
     route: { page: 'shop', category: 'preschool' } as PageRoute,
